@@ -81,7 +81,7 @@ Pendiente: Diagrama de contexto.
 
 - Técnica utilizada: Entrevista semiestructurada  
 - Participantes: Equipo de desarrollo y dueño del negocio  
-- Fecha: Primera reunión con el cliente  
+- Fecha: 30 de Enero de 2026
 - Resultado: Identificación preliminar de necesidades del negocio  
 - Pendiente: Validación y refinamiento tras la próxima reunión  
 
