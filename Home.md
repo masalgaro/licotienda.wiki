@@ -51,6 +51,8 @@ El MVP se enfocará únicamente en domicilios. La opción de recogida en tienda 
 - Sistemas de pago por transferencia (Nequi, Bancolombia, QR)
 - Sistema Sigo ERP (fase futura, no incluido en MVP)
 
+<img width="1775" height="683" alt="image" src="https://github.com/user-attachments/assets/85c7192e-c237-4e20-af2b-bd70213059ef" />
+
 ---
 
 ## 4. Proceso de interacción
