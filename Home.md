@@ -20,59 +20,67 @@ El MVP se enfocará únicamente en domicilios. La opción de recogida en tienda 
 
 ---
 
-### 2. Personas y roles del proyecto
+# SECCIÓN 1 — Generalidades del Proyecto
 
-| Nombre | Rol | Responsabilidad |
-|--------|-----|-----------------|
-| Kevin Pabón | Scrum Master | Gestión del proceso y seguimiento del proyecto |
-| Miguel Ángel Gómez | Backend | Desarrollo de API y base de datos |
-| Mateo Lopera | Frontend | Desarrollo de interfaces y experiencia de usuario en web |
-| David Quintero | UX/UI | Diseño de mockups, prototipo y pruebas de usabilidad |
+## 2. Personas y roles del proyecto
 
-Nota: Pendiente incluir fotografías de los integrantes y correos institucionales.
+| Nombre | Correo Institucional | Rol | Responsabilidad |
+|--------|----------------------|-----|-----------------|
+| Kevin Pabón | [pendiente] | Scrum Master | Gestión del proceso y seguimiento del proyecto |
+| Miguel Ángel Gómez | [pendiente] | Backend | Desarrollo de API y base de datos |
+| Mateo Lopera | [pendiente] | Frontend | Desarrollo de interfaces |
+| David Quintero | [pendiente] | UX/UI | Diseño de mockups y experiencia de usuario |
 
----
-
-### 3. Público objetivo y contexto
-
-#### Tipos de usuarios
-- Cliente final: persona que compra licores, granizados, cócteles o snacks y solicita domicilio.
-- Administrador/Dueño (o manager): persona encargada de mantener actualizado el catálogo (precios, disponibilidad) y gestionar pedidos/pagos.
-
-#### Contexto de uso
-- Clientes: principalmente desde dispositivos móviles (smartphone) mediante navegador web.
-- Administrador: acceso desde computador o dispositivo móvil con internet para actualizar catálogo y gestionar pedidos.
-
-#### Sistemas/software/hardware que interactúan con el sistema
-- Navegador web (cliente y administrador).
-- WhatsApp (como canal de notificación/confirmación y apoyo operativo).
-- Sistemas de pago por transferencia (Nequi, Bancolombia, QR) con carga de comprobante.
-- Sistema actual del negocio (Sigo) para ventas/inventario/facturación: no se integra en el MVP, pero se investiga para fases futuras.
-
-Pendiente: Elaborar diagrama de contexto.
+**Pendiente:** Incluir fotografías de los integrantes.
 
 ---
 
-### 4. Descripción del proceso de interacción
+## 3. Público objetivo y contexto
 
-#### Flujo del Cliente (domicilios)
-1. Ingresa al sitio web.
-2. Explora el catálogo por categorías y/o búsqueda.
-3. Agrega productos al carrito.
-4. El sistema calcula el total incluyendo domicilio fijo.
-5. El cliente completa datos: nombre, teléfono, dirección.
-6. El cliente selecciona método de pago por transferencia (Nequi/Bancolombia/QR).
-7. El cliente carga el comprobante de pago (si aplica).
-8. El sistema registra el pedido y muestra confirmación (y/o notifica por WhatsApp).
+### Tipos de usuarios
+- **Cliente final:** Persona que compra licores, granizados, cócteles o snacks y solicita domicilio.
+- **Administrador/Manager:** Persona encargada de mantener actualizado el catálogo (precios, disponibilidad) y gestionar pedidos y pagos.
 
-#### Flujo del Administrador
-1. Inicia sesión en el panel administrativo.
-2. Crea/edita productos y actualiza precios.
-3. Marca productos como disponibles/agotados.
-4. Revisa pedidos entrantes.
-5. Verifica comprobantes de pago y cambia el estado del pedido (ej. “Pendiente de verificación” → “Confirmado” → “En preparación” → “Despachado/Entregado”).
-6. Mantiene el catálogo actualizado semanalmente (cada lunes, según acuerdo con el cliente).
+### Contexto de uso
+- Clientes: Uso principalmente desde dispositivos móviles.
+- Administrador: Acceso desde computador o móvil con conexión a internet.
 
+### Sistemas que interactúan
+- Navegador web
+- WhatsApp (notificaciones)
+- Sistemas de pago por transferencia (Nequi, Bancolombia, QR)
+- Sistema Sigo ERP (fase futura, no incluido en MVP)
+
+---
+
+## 4. Proceso de interacción
+
+### Flujo del Cliente (domicilios)
+
+1. Ingresa al sitio web  
+2. Explora el catálogo  
+3. Agrega productos al carrito  
+4. El sistema calcula el total incluyendo domicilio fijo ($6.000)  
+5. Ingresa datos personales (nombre, teléfono, dirección)  
+6. Selecciona método de pago por transferencia  
+7. Carga comprobante de pago  
+8. Pedido queda en estado **Pendiente de verificación**
+
+### Flujo del Administrador
+
+1. Inicia sesión en el panel administrativo  
+2. Gestiona productos y precios  
+3. Marca productos agotados  
+4. Revisa pedidos entrantes  
+5. Verifica comprobante  
+6. Cambia estado del pedido:
+
+- Pendiente de verificación  
+- Confirmado  
+- En preparación  
+- Despachado  
+- Entregado  
+- Cancelado  
 ---
 
 ### 5. Glosario de términos
@@ -90,48 +98,58 @@ Pendiente: Elaborar diagrama de contexto.
 | Estado del pedido | Etapa del pedido (pendiente, confirmado, en preparación, despachado, entregado, cancelado). |
 
 ---
+# SECCIÓN 2 — Determinación de necesidades
 
-## SECCIÓN 2 — Determinación de necesidades
+## 1. Elicitación de Requerimientos
 
-### 1. Requisitos funcionales (Elicitación de requerimientos)
+### Técnica utilizada
+Entrevista semiestructurada con el cliente.
 
-#### Técnicas utilizadas
-- Entrevista semiestructurada con el cliente (dueño/representante del negocio).
+### Participantes
+- Dueño/representante del negocio  
+- Equipo de desarrollo  
 
-#### Participantes
-- Cliente (dueño/representante).
-- Equipo de desarrollo (integrantes del proyecto).
+### Fecha
+[Agregar fecha de la reunión]
 
-#### Objetivo de la elicitación
-Identificar necesidades operativas, flujo real de ventas (especialmente domicilios), condiciones de pago, reglas de entrega, volumen del catálogo y frecuencia de actualización, para definir el MVP.
-
-#### Hallazgos principales (necesidades identificadas)
-- El sistema debe enfocarse en domicilios en el MVP (recogida en tienda queda como fase futura).
-- El proceso actual por WhatsApp es manual y consume tiempo; el sistema debe reducir esa carga operativa centralizando el pedido.
-- Se requieren métodos de pago sin pasarela con comisión en el MVP: transferencia por Nequi, Bancolombia y/o QR.
-- El sistema debe permitir que el cliente cargue comprobante de pago.
-- El costo de domicilio es fijo y se aplica al total del pedido.
-- La cobertura actual de domicilios se limita principalmente a Itagüí.
-- Hay aprox. 260 referencias; se necesita administración ágil de precios y disponibilidad.
-- Los precios cambian con frecuencia; se acordó actualización semanal (cada lunes).
-- Debe existir un rol/usuario administrador (manager) para mantener catálogo y validar pedidos/pagos.
-- El sistema actual del negocio para ventas/inventario/facturación es Sigo; su integración se considera futura.
-
-#### Evidencias
-Pendiente adjuntar evidencias en el repositorio (acta, fotos, grabación o enlace) y registrar fecha/hora de la reunión en la Wiki.
+### Evidencias
+Se adjuntan evidencias de la reunión en el repositorio del proyecto:
+- Acta de reunión
+- Grabación / transcripción
+- Capturas
 
 ---
 
-### 2. Análisis de la competencia
+## 2. Requisitos Funcionales Principales
 
-| Aplicación / Sitio | Empresa | Costo | Diferenciador propuesto (nuestra solución) |
-|--------------------|---------|------|--------------------------------------------|
-| lalicorera.com | La Licorera | No especificado | Enfoque en solución ajustada a operación local (domicilios Itagüí), administración simple y actualización semanal; reducción de atención manual por WhatsApp mediante flujo de pedido y comprobante. |
-| licoresmedellin.com | Licores Medellín | No especificado | Enfoque en un catálogo gestionable por el negocio, con reglas locales (domicilio fijo y horarios), y proceso de pago por transferencia con carga de comprobante en el MVP. |
-| novili.com | Novili | No especificado | Diferenciación por mezcla de productos (licores + granizados + snacks) y priorización de pedido a domicilio con gestión operativa simplificada. |
+| ID | Requisito Funcional |
+|----|---------------------|
+| RF01 | El sistema debe permitir visualizar el catálogo por categorías |
+| RF02 | El sistema debe permitir buscar productos |
+| RF03 | El sistema debe permitir agregar productos al carrito |
+| RF04 | El sistema debe permitir registrar pedidos a domicilio |
+| RF05 | El sistema debe calcular un costo fijo de domicilio de $6.000 |
+| RF06 | El sistema debe permitir ingresar datos del cliente |
+| RF07 | El sistema debe permitir seleccionar método de pago por transferencia |
+| RF08 | El sistema debe permitir cargar comprobante de pago |
+| RF09 | El sistema debe registrar estados del pedido |
+| RF10 | El administrador debe poder gestionar productos y precios |
+| RF11 | El administrador debe poder marcar productos como agotados |
+| RF12 | El administrador debe poder validar pagos y cambiar estados |
 
-Nota: El análisis de competencia puede ampliarse con capturas, lista de funcionalidades comparadas y conclusiones (pendiente).
+---
 
+## 3. Análisis de la competencia
+
+| Aplicación | Empresa | Costo | Diferenciador |
+|------------|---------|------|---------------|
+| La Licorera | La Licorera | N/A | E-commerce masivo, menos enfocado en operación local |
+| Licores Medellín | Licores Medellín | N/A | Alta cobertura, modelo más complejo |
+| Novili | Novili SAS | N/A | Enfoque en vinos, no productos mixtos |
+
+### Conclusión del análisis
+
+Se observa que muchas plataformas redirigen a WhatsApp para finalizar la compra. La propuesta de este proyecto se diferencia al permitir que el pedido completo (incluyendo datos y comprobante de pago) se realice directamente desde la web, reduciendo carga operativa manual y adaptándose a reglas locales específicas (domicilio fijo, cobertura Itagüí, horarios definidos).
 
 ## SECCIÓN 3: USER STORY MAPPING Y BACKLOG DEL PRODUCTO
 
