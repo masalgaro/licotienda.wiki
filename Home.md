@@ -133,6 +133,29 @@ Pendiente adjuntar evidencias en el repositorio (acta, fotos, grabación o enlac
 Nota: El análisis de competencia puede ampliarse con capturas, lista de funcionalidades comparadas y conclusiones (pendiente).
 
 
+## SECCIÓN 3: USER STORY MAPPING Y BACKLOG DEL PRODUCTO
+
+### Story Mapping
+
+El User Story Mapping se realizó en Canva siguiendo las necesidades del cliente que fueron comentadas en las reuniones iniciales con el PO.
+
+<img width="960" height="540" alt="User Story Mapping - Vista General" src="https://github.com/user-attachments/assets/869147fc-f9df-41f8-9f34-68e396a9a141" />
+
+
+Se adjunta el [enlace](https://www.canva.com/design/DAHASqk6uY8/NMQlKnD22bAXxqWGN_Y_bw/edit?utm_content=DAHASqk6uY8&utm_campaign=designshare&utm_medium=link2&utm_source=sharebutton) en Canva para una mejor visualización.
+
+## Backlog
+
+Se puede encontrar en la sección de [Projects](https://github.com/users/masalgaro/projects/2/views/1) de este mismo repositorio.
+
+## Sprint 1 Planning
+
+Se incluye dentro del mismo backlog y en la segunda página del User Story Mapping.
+
+En concreto, la planeación del Sprint 1 es la siguiente:
+
+<img width="1490" height="481" alt="image" src="https://github.com/user-attachments/assets/62f25de0-6f5e-4d0f-a5b1-7f01644630ad" />
+
 ## DISEÑO DE LA ARQUITECTURA
 
 ### Alcance del MVP
