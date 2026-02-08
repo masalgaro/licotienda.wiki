@@ -53,7 +53,7 @@ El MVP se enfocará únicamente en domicilios. La opción de recogida en tienda 
 
 <img width="1775" height="683" alt="image" src="https://github.com/user-attachments/assets/85c7192e-c237-4e20-af2b-bd70213059ef" />
 
-[enlace](https://www.figma.com/board/76ZeuQNdUV1g8zyfxokGwY/Sistema-E-commerce-LaLico--MVP-?node-id=0-1&t=1KYJRjhxXZug1JuA-1) en Figma para una mejor visualización.
+[Enlace](https://www.figma.com/board/76ZeuQNdUV1g8zyfxokGwY/Sistema-E-commerce-LaLico--MVP-?node-id=0-1&t=1KYJRjhxXZug1JuA-1) en Figma para una mejor visualización.
 
 
 ---
