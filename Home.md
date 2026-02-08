@@ -24,14 +24,12 @@ El MVP se enfocará únicamente en domicilios. La opción de recogida en tienda 
 
 ## 2. Personas y roles del proyecto
 
-| Nombre | Correo Institucional | Rol | Responsabilidad |
-|--------|----------------------|-----|-----------------|
-| Kevin Pabón | kepabonn@eafit.edu.co | Scrum Master | Gestión del proceso y seguimiento del proyecto |
-| Miguel Ángel Gómez | masalgaro@eafit.edu.co | Backend | Desarrollo de API y base de datos |
-| Mateo Lopera | mloperao1@eafit.edu.co | Frontend | Desarrollo de interfaces |
-| David Quintero | dquinterg1@eafit.edu.co | UX/UI | Diseño de mockups y experiencia de usuario |
-
-**Pendiente:** Incluir fotografías de los integrantes.
+| Foto | Nombre | Correo Institucional | Rol | Responsabilidad |
+|------|--------|----------------------|-----|-----------------|
+| ![Kevin](ruta/kevin.jpg) | Kevin Pabón | kepabonn@eafit.edu.co | Scrum Master | Gestión del proceso y seguimiento del proyecto |
+| ![Miguel](ruta/miguel.jpg) | Miguel Ángel Gómez | masalgaro@eafit.edu.co | Backend | Desarrollo de API y base de datos |
+| ![Mateo](ruta/mateo.jpg) | Mateo Lopera | mloperao1@eafit.edu.co | Frontend | Desarrollo de interfaces |
+| ![David](ruta/david.jpg) | David Quintero | dquinterg1@eafit.edu.co | UX/UI | Diseño de mockups y experiencia de usuario |
 
 ---
 
