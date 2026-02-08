@@ -139,8 +139,7 @@ Nota: El análisis de competencia puede ampliarse con capturas, lista de funcion
 
 El User Story Mapping se realizó en Canva siguiendo las necesidades del cliente que fueron comentadas en las reuniones iniciales con el PO.
 
-<img width="960" height="540" alt="User Story Mapping - Vista General" src="https://github.com/user-attachments/assets/869147fc-f9df-41f8-9f34-68e396a9a141" />
-
+<img width="1920" height="1080" alt="User Story Mapping - Vista General" src="https://github.com/user-attachments/assets/e7b7621e-d14e-49d8-9fcb-c03584f0d2b7" />
 
 Se adjunta el [enlace](https://www.canva.com/design/DAHASqk6uY8/NMQlKnD22bAXxqWGN_Y_bw/edit?utm_content=DAHASqk6uY8&utm_campaign=designshare&utm_medium=link2&utm_source=sharebutton) en Canva para una mejor visualización.
 
@@ -154,7 +153,7 @@ Se incluye dentro del mismo backlog y en la segunda página del User Story Mappi
 
 En concreto, la planeación del Sprint 1 es la siguiente:
 
-<img width="1490" height="481" alt="image" src="https://github.com/user-attachments/assets/62f25de0-6f5e-4d0f-a5b1-7f01644630ad" />
+<img width="1398" height="445" alt="image" src="https://github.com/user-attachments/assets/8503f270-a630-4093-acfa-22bd8eca02cf" />
 
 ## DISEÑO DE LA ARQUITECTURA
 
