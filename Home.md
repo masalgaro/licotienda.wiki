@@ -193,3 +193,122 @@ No incluye:
 
 ---
 
+# Sprint 0 – Definición del Producto  
+**Proyecto:** Página Web E-commerce – Licorera *La Lico*
+
+En este Sprint 0 el equipo se enfoca en la **definición del producto**, su alcance y el entendimiento del dominio del negocio.  
+No se esperan avances a nivel de desarrollo, únicamente documentación y organización del proyecto en la herramienta de gestión.
+
+---
+
+## Alcance del MVP
+
+El **Producto Mínimo Viable (MVP)** corresponde a una página web tipo **e-commerce informativo** para la licorera *La Lico*, cuyo objetivo es mostrar los productos disponibles y facilitar el proceso de compra mediante **transferencia bancaria y contacto directo**.
+
+### Incluye
+- Página de inicio con información general de la licorera.
+- Catálogo de productos organizado por **categorías**.
+- Sección **“Sobre La Lico”** con información del negocio.
+- Sección **“Cómo comprar / Dónde transferir”** con instrucciones de pago.
+- Diseño **responsive** (móvil y escritorio).
+
+### No incluye
+- Pagos en línea automatizados.
+- Registro o autenticación de usuarios.
+- Gestión avanzada de inventario.
+- Módulo administrativo (considerado como posible mejora en futuros sprints).
+
+---
+
+## Dimensiones del Sistema
+
+- **Usuarios concurrentes esperados:** 10 a 50.
+- **Usuarios totales estimados:** clientes locales de la licorera.
+- **Peticiones por segundo:** menos de 20.
+- **Tiempo de respuesta esperado:**
+  - Carga inicial: ≤ 3 segundos.
+  - Navegación interna: ≤ 2 segundos.
+
+---
+
+## Requisitos No Funcionales
+
+### Usabilidad
+- Interfaz clara e intuitiva.
+- Navegación sencilla entre categorías.
+- Acceso a la información sin necesidad de registro.
+
+### Accesibilidad
+- Buen contraste de colores.
+- Tipografía legible.
+- Compatible con dispositivos móviles.
+
+### Seguridad
+- No se almacenan datos sensibles de pago.
+- Uso de conexión segura (HTTPS).
+- La información de pago se limita a mostrar datos de transferencia.
+
+### Disponibilidad
+- Disponibilidad esperada del 95%.
+- No se requiere alta tolerancia a fallos debido al bajo tráfico esperado.
+
+### Escalabilidad
+- Diseño preparado para futuras ampliaciones:
+  - Módulo administrativo.
+  - Gestión de inventario.
+  - Integración de pasarela de pagos.
+  - Base de datos de clientes.
+
+---
+
+## Modelado del Dominio
+
+### Entidades Principales
+
+#### Producto
+- ID
+- Nombre
+- Descripción
+- Precio
+- Imagen
+- Categoría
+- Disponibilidad
+
+#### Categoría
+- ID
+- Nombre
+- Descripción
+
+#### Licorera
+- Nombre
+- Descripción
+- Información de contacto
+- Métodos de pago (transferencia)
+
+#### Cliente (futuro)
+- Nombre
+- Medio de contacto
+- No se almacenan datos sensibles en el MVP
+
+---
+
+## Relación entre Entidades
+
+- Una **Categoría** puede tener **muchos Productos**.
+- Un **Producto** pertenece a **una sola Categoría**.
+- La **Licorera** ofrece múltiples **Productos**.
+- El **Cliente** interactúa con la licorera mediante consulta y contacto externo.
+
+---
+
+## Diagrama del Dominio
+
+> El diagrama entidad–relación / clases se adjunta como imagen.
+
+![WhatsApp Image 2026-02-08 at 11 45 45 PM](https://github.com/user-attachments/assets/f7ea97ff-5c43-483a-a65a-934a0cb37f95)
+
+<!-- ![Diagrama] -->
+
+---
+
+
