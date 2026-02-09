@@ -120,8 +120,11 @@ Se adjuntan evidencias de la reunión en el repositorio del proyecto:
 - Acta de reunión
 - Grabación / transcripción
 - Capturas
-https://raw.githubusercontent.com/masalgaro/licotienda/main/evidencias/sprint0/actas/Acta%20de%20reuni%C3%B3n%201.pdf
-https://raw.githubusercontent.com/masalgaro/licotienda/main/evidencias/sprint0/actas/Acta%20de%20reuni%C3%B3n%202.pdf
+### Evidencias de la elicitación de requerimientos
+
+- [Acta reunión 1 – Levantamiento inicial](https://raw.githubusercontent.com/masalgaro/licotienda/main/evidencias/sprint0/actas/Acta%20de%20reuni%C3%B3n%201.pdf)
+- [Acta reunión 2 – Definición de alcance MVP](https://raw.githubusercontent.com/masalgaro/licotienda/main/evidencias/sprint0/actas/Acta%20de%20reuni%C3%B3n%202.pdf)
+
 
 ---
 
