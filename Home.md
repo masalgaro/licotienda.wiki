@@ -266,44 +266,88 @@ El **Producto Mínimo Viable (MVP)** corresponde a una página web tipo **e-comm
 
 ---
 
-## Modelado del Dominio
+## Modelado del Dominio (MVP sin login)
 
-### Entidades Principales
-
-#### Producto
-- ID
-- Nombre
-- Descripción
-- Precio
-- Imagen
-- Categoría
-- Disponibilidad
-
-#### Categoría
-- ID
-- Nombre
-- Descripción
-
-#### Licorera
-- Nombre
-- Descripción
-- Información de contacto
-- Métodos de pago (transferencia)
-
-#### Cliente (futuro)
-- Nombre
-- Medio de contacto
-- No se almacenan datos sensibles en el MVP
+### Decisión de diseño
+En el MVP no habrá inicio de sesión ni registro. Por lo tanto, no se modela una entidad `Usuario/Cliente`.
+Los datos necesarios para la entrega (nombre, teléfono y dirección) se almacenan en la entidad `Pedido`.
 
 ---
 
-## Relación entre Entidades
+### Entidades principales
 
-- Una **Categoría** puede tener **muchos Productos**.
-- Un **Producto** pertenece a **una sola Categoría**.
-- La **Licorera** ofrece múltiples **Productos**.
-- El **Cliente** interactúa con la licorera mediante consulta y contacto externo.
+#### Licorera (Configuración del sitio)
+Representa la información institucional y configuración general del negocio.
+- nombre
+- descripcion
+- telefono
+- direccion
+- redes_sociales
+- horarios
 
+#### Categoria
+Agrupa productos por tipo.
+- id
+- nombre
+- descripcion
+
+#### Producto
+Representa un artículo vendible dentro del catálogo.
+- id
+- nombre
+- descripcion
+- precio
+- imagen_url
+- disponible (boolean)
+- categoria_id (FK)
+
+#### Pedido
+Representa una solicitud de compra a domicilio.
+- id
+- fecha_creacion
+- estado (Pendiente de verificación, Confirmado, En preparación, Despachado, Entregado, Cancelado)
+- metodo_pago (Nequi, Bancolombia, QR, Efectivo)
+- nombre_cliente
+- telefono_cliente
+- direccion_entrega
+- subtotal
+- costo_domicilio (fijo: 6000)
+- total
+
+#### ItemPedido
+Representa cada producto dentro de un pedido.
+- id
+- pedido_id (FK)
+- producto_id (FK)
+- cantidad
+- precio_unitario
+
+#### ComprobantePago
+Representa la evidencia de transferencia cargada por el cliente.
+- id
+- pedido_id (FK)
+- archivo_url
+- fecha_subida
+- estado_validacion (Pendiente, Validado, Rechazado)
+- observacion (opcional)
+
+---
+
+### Relaciones
+
+- Categoria 1 --- * Producto
+- Pedido 1 --- * ItemPedido
+- Producto 1 --- * ItemPedido
+- Pedido 0..1 --- 1 ComprobantePago
+
+---
+
+### Reglas de negocio relacionadas (MVP)
+
+- Cobertura de domicilios: Itagüí
+- Costo de domicilio fijo: $6.000
+- Horario de domicilios: viernes y sábado después de las 8:00 PM
+- Actualización de productos y precios: semanal, cada lunes
 ---
 
 ## Diagrama del Dominio
