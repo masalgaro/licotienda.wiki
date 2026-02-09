@@ -113,13 +113,15 @@ Entrevista semiestructurada con el cliente.
 - Equipo de desarrollo  
 
 ### Fecha
-[Agregar fecha de la reunión]
+[30 DE ENERO 2026 Y 7 FEBRERO 2026 ]
 
 ### Evidencias
 Se adjuntan evidencias de la reunión en el repositorio del proyecto:
 - Acta de reunión
 - Grabación / transcripción
 - Capturas
+https://raw.githubusercontent.com/masalgaro/licotienda/main/evidencias/sprint0/actas/Acta%20de%20reuni%C3%B3n%201.pdf
+https://raw.githubusercontent.com/masalgaro/licotienda/main/evidencias/sprint0/actas/Acta%20de%20reuni%C3%B3n%202.pdf
 
 ---
 
