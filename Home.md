@@ -28,8 +28,8 @@ El MVP se enfocará únicamente en domicilios. La opción de recogida en tienda 
 |------|--------|----------------------|-----|-----------------|
 |![Kevin](https://raw.githubusercontent.com/masalgaro/licotienda/main/wiki/img/equipo/kevin.jpeg)| Kevin Pabón | kepabonn@eafit.edu.co | Scrum Master | Gestión del proceso y seguimiento del proyecto |
 |![Miguel](https://raw.githubusercontent.com/masalgaro/licotienda/main/wiki/img/equipo/miguel.jpeg)| Miguel Ángel Gómez | masalgaro@eafit.edu.co | Backend | Desarrollo de API y base de datos |
-|   | Mateo Lopera |mloperao1@eafit.edu.co | Frontend | Desarrollo de interfaces |
-|   | David Quintero | dquinterg1@eafit.edu.co | UX/UI | Diseño de mockups y experiencia de usuario |
+|![Mateo](https://raw.githubusercontent.com/masalgaro/licotienda/main/wiki/img/equipo/mateo.jpeg)| Mateo Lopera |mloperao1@eafit.edu.co | Frontend | Desarrollo de interfaces |
+|![David](https://raw.githubusercontent.com/masalgaro/licotienda/main/wiki/img/equipo/david.jpeg)| David Quintero | dquinterg1@eafit.edu.co | UX/UI | Diseño de mockups y experiencia de usuario |
 
 ---
 
