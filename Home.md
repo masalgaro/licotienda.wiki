@@ -28,7 +28,7 @@ El MVP se enfocará únicamente en domicilios. La opción de recogida en tienda 
 |------|--------|----------------------|-----|-----------------|
 | ![Kevin]() | Kevin Pabón | kepabonn@eafit.edu.co | Scrum Master | Gestión del proceso y seguimiento del proyecto |
 | ![Miguel](ruta/miguel.jpg) | Miguel Ángel Gómez | masalgaro@eafit.edu.co | Backend | Desarrollo de API y base de datos |
-| ![Mateo](<img width="100" height="100" alt="image" src="https://github.com/user-attachments/assets/36f2ce4c-d7db-4acd-bd44-960ad5d3b20d"/>)| Mateo Lopera |mloperao1@eafit.edu.co | Frontend | Desarrollo de interfaces |
+| ![Mateo](<img width="300" height="300" alt="image" src="https://github.com/user-attachments/assets/c5c0f6ab-e917-4e94-9bd1-154e068cb7c1" />)| Mateo Lopera |mloperao1@eafit.edu.co | Frontend | Desarrollo de interfaces |
 | ![David](ruta/david.jpg) | David Quintero | dquinterg1@eafit.edu.co | UX/UI | Diseño de mockups y experiencia de usuario |
 
 ---
