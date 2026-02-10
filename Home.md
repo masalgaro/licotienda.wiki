@@ -41,7 +41,7 @@ El MVP se enfocará únicamente en domicilios. La opción de recogida en tienda 
 
 ### Contexto de uso
 - Clientes: Uso principalmente desde dispositivos móviles.
-- Administrador: Acceso desde computador o móvil con conexión a internet.
+- Administrador: Acceso desde computador.
 
 ### Sistemas que interactúan
 - Navegador web
