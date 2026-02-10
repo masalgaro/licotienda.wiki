@@ -358,6 +358,84 @@ Representa la evidencia de transferencia cargada por el cliente.
 
 <!-- ![Diagrama] -->
 
+## Descripción de los componentes del sistema (MVP)
+
+### 1) Frontend Cliente (Web pública)
+
+**Responsabilidad:** mostrar la licorera (info), catálogo por categorías, búsqueda, carrito y checkout.
+**Funciones clave:**
+
+* Listar productos/categorías y disponibilidad.
+* Carrito (agregar/quitar/cantidades).
+* Checkout: datos de entrega + selección de método de transferencia + subir comprobante.
+  **Integra con:** API Backend (catálogo, pedidos, upload comprobante).
+
+### 2) Frontend Administrador (Panel)
+
+**Responsabilidad:** operar el negocio sin WhatsApp manual.
+**Funciones clave:**
+
+* Login admin.
+* CRUD de productos (precio, disponibilidad, categorías, imágenes).
+* Ver pedidos, ver comprobantes, cambiar estados (pendiente/confirmado/prep/despachado/entregado/cancelado).
+  **Integra con:** API Backend (admin endpoints).
+
+### 3) API Backend (Aplicación / Servidor)
+
+**Responsabilidad:** lógica de negocio y orquestación.
+**Funciones clave:**
+
+* Exponer endpoints REST/GraphQL (según stack).
+* Validar reglas: domicilio fijo ($6.000), cobertura/horarios, +18 (check y política), estados del pedido.
+* Manejar autenticación y autorización (admin).
+* Registrar pedidos, items, cliente, estado, y referencia al comprobante.
+  **Integra con:** Base de datos, almacenamiento de archivos, servicio de notificaciones.
+
+### 4) Servicio de Catálogo (módulo dentro del backend)
+
+**Responsabilidad:** productos y categorías.
+**Datos:** Producto(id, nombre, precio, categoría, imagen, disponibilidad).
+**Operaciones:** listar/buscar/filtrar; admin CRUD.
+
+### 5) Servicio de Pedidos (módulo dentro del backend)
+
+**Responsabilidad:** ciclo de vida del pedido.
+**Datos:** Pedido, OrderItems, Customer (nombre/teléfono/dirección), estado, costo domicilio.
+**Operaciones:** crear pedido, calcular total, asignar estado inicial, historial de estados.
+
+### 6) Servicio de Pagos por Transferencia (módulo)
+
+**Responsabilidad:** **no procesa pagos**, solo gestiona “evidencia de transferencia”.
+**Operaciones:** recibir carga de comprobante, asociarlo al pedido, exponerlo al admin para verificación.
+**Integraciones:** almacenamiento de archivos (S3/Supabase/Cloudinary/etc.).
+**Nota:** no guardar datos sensibles; solo imagen/archivo y metadatos mínimos.
+
+### 7) Almacenamiento de Archivos (Comprobantes e Imágenes)
+
+**Responsabilidad:** guardar imágenes de productos y comprobantes.
+**Ejemplos:** S3, Cloudinary, Supabase Storage, Firebase Storage.
+**Salida:** URL segura (idealmente con control de acceso para comprobantes).
+
+### 8) Base de Datos
+
+**Responsabilidad:** persistencia central.
+**Tablas típicas:** products, categories, orders, order_items, customers, payment_proofs, admin_users, order_status_history.
+**Ejemplo:** PostgreSQL/MySQL.
+
+### 9) Servicio de Notificaciones (opcional pero útil)
+
+**Responsabilidad:** avisos de “pedido creado” / “pedido verificado” al negocio o al cliente.
+**Canales:** WhatsApp (vía proveedor), email, SMS.
+**MVP realista:** al menos notificación interna al admin (dashboard) y opcional WhatsApp al negocio.
+
+### 10) Integraciones externas (pasivas)
+
+* **Nequi / Bancolombia / QR:** el sistema **solo muestra instrucciones**; no integra pago automático en MVP.
+* **WhatsApp:** solo para notificaciones (si lo implementan).
+
+## Diagrama de componentes del sistema
+<img width="5230" height="2327" alt="Untitled diagram-2026-02-10-131551" src="https://github.com/user-attachments/assets/1a49c4e3-33ee-4ed5-8d99-d5b11058a2dd" />
+
 ---
 
 
