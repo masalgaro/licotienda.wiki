@@ -434,7 +434,7 @@ Representa la evidencia de transferencia cargada por el cliente.
 * **WhatsApp:** solo para notificaciones (si lo implementan).
 
 ## Diagrama de componentes del sistema
-<img width="5230" height="2327" alt="Untitled diagram-2026-02-10-131551" src="https://github.com/user-attachments/assets/1a49c4e3-33ee-4ed5-8d99-d5b11058a2dd" />
+<img width="2230" height="527" alt="Untitled diagram-2026-02-10-131551" src="https://github.com/user-attachments/assets/1a49c4e3-33ee-4ed5-8d99-d5b11058a2dd" />
 
 ---
 
