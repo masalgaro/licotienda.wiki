@@ -165,7 +165,7 @@ Se observa que muchas plataformas redirigen a WhatsApp para finalizar la compra.
 
 El User Story Mapping se realizó en Canva siguiendo las necesidades del cliente que fueron comentadas en las reuniones iniciales con el PO.
 
-<img width="1920" height="1080" alt="User Story Mapping - Vista General" src="https://github.com/user-attachments/assets/e7b7621e-d14e-49d8-9fcb-c03584f0d2b7" />
+<img width="960" height="540" alt="User Story Mapping - Vista General" src="https://github.com/user-attachments/assets/6aa314bb-e156-49b9-87de-bd893d1701de" />
 
 Se adjunta el [enlace](https://www.canva.com/design/DAHASqk6uY8/NMQlKnD22bAXxqWGN_Y_bw/edit?utm_content=DAHASqk6uY8&utm_campaign=designshare&utm_medium=link2&utm_source=sharebutton) en Canva para una mejor visualización.
 
@@ -437,5 +437,3 @@ Representa la evidencia de transferencia cargada por el cliente.
 <img width="2230" height="527" alt="Untitled diagram-2026-02-10-131551" src="https://github.com/user-attachments/assets/1a49c4e3-33ee-4ed5-8d99-d5b11058a2dd" />
 
 ---
-
-
