@@ -125,6 +125,12 @@ Se adjuntan evidencias de la reunión en el repositorio del proyecto:
 - [Acta reunión 1 – Levantamiento inicial](https://raw.githubusercontent.com/masalgaro/licotienda/main/evidencias/sprint0/actas/Acta%20de%20reuni%C3%B3n%201.pdf)
 - [Acta reunión 2 – Definición de alcance MVP](https://raw.githubusercontent.com/masalgaro/licotienda/main/evidencias/sprint0/actas/Acta%20de%20reuni%C3%B3n%202.pdf)
 
+### Evidencia técnica
+
+Las capturas de inspección de código y análisis visual de las plataformas evaluadas se encuentran disponibles en el siguiente documento:
+
+📄 Análisis de Competencia – Evidencias  
+https://raw.githubusercontent.com/masalgaro/licotienda/main/evidencias/sprint0/actas/ANALISIS%20DE%20COMPETENCIA%20IMAGENES%20.pdf
 
 ---
 
