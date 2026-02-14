@@ -146,18 +146,120 @@ Se adjuntan evidencias de la reunión en el repositorio del proyecto:
 | RF12 | El administrador debe poder validar pagos y cambiar estados |
 
 ---
+## 3. Análisis de la Competencia
 
-## 3. Análisis de la competencia
+### 3.1 Resumen comparativo general
 
-| Aplicación | Empresa | Costo | Diferenciador |
-|------------|---------|------|---------------|
-| La Licorera | La Licorera | N/A | E-commerce masivo, menos enfocado en operación local |
-| Licores Medellín | Licores Medellín | N/A | Alta cobertura, modelo más complejo |
-| Novili | Novili SAS | N/A | Enfoque en vinos, no productos mixtos |
+| Empresa | Enfoque | Plataforma tecnológica | Cobertura | Diferenciador principal |
+|----------|----------|------------------------|------------|--------------------------|
+| La Licorera | Retail masivo | Desarrollo a medida (Svelte) | Nacional | Arquitectura moderna y altamente personalizada |
+| Licores Medellín | Retail metropolitano | Shopify (SaaS e-commerce) | Área metropolitana | Operación 24/7 con infraestructura tercerizada |
+| Novili | Nicho premium | WordPress + WooCommerce | Nacional | Especialización en vinos y branding |
 
-### Conclusión del análisis
+### 3.2 La Licorera
 
-Se observa que muchas plataformas redirigen a WhatsApp para finalizar la compra. La propuesta de este proyecto se diferencia al permitir que el pedido completo (incluyendo datos y comprobante de pago) se realice directamente desde la web, reduciendo carga operativa manual y adaptándose a reglas locales específicas (domicilio fijo, cobertura Itagüí, horarios definidos).
+Sitio web: https://lalicorera.com  
+Tipo de negocio: Retail digital masivo  
+
+#### Plataforma tecnológica detectada
+
+El análisis del código fuente evidencia carga de recursos desde rutas como:
+
+/_app/immutable/
+
+Además, se identifican clases generadas por Svelte (por ejemplo class="svelte-xxxx"), lo que indica que el sitio está desarrollado como una Single Page Application (SPA) utilizando Svelte/SvelteKit.
+
+Esto implica:
+
+- Desarrollo completamente a medida.
+- Arquitectura frontend moderna basada en componentes.
+- Alto nivel de personalización.
+- No depende de CMS tradicionales como Shopify o WordPress.
+
+#### Análisis estratégico
+
+La Licorera compite por volumen y cobertura nacional. Su arquitectura permite escalabilidad y experiencia dinámica, pero no está optimizada para reglas hiperlocales específicas.
+
+### 3.3 Licores Medellín
+
+Sitio web: https://licoresmedellin.com  
+Tipo de negocio: Retail digital 24 horas  
+
+#### Plataforma tecnológica detectada
+
+El código fuente incluye declaraciones como:
+
+Shopify.shop = "licores-medellin-ia.myshopify.com"
+
+Además de múltiples referencias a cdn/shop y shopifycloud, confirmando que el sitio está montado sobre Shopify.
+
+#### Implicaciones arquitectónicas
+
+- Plataforma SaaS administrada por terceros.
+- Infraestructura, seguridad y escalabilidad gestionadas por Shopify.
+- Limitaciones en personalización profunda.
+- Costos recurrentes asociados al servicio.
+
+#### Análisis estratégico
+
+Su enfoque está orientado a cobertura metropolitana y operación continua 24/7. Está optimizado para volumen y disponibilidad, no para personalización profunda de reglas de negocio locales específicas.
+
+### 3.4 Novili
+
+Sitio web: https://novili.co  
+Tipo de negocio: Especializado en vinos y licores premium  
+
+#### Plataforma tecnológica detectada
+
+El código fuente muestra rutas como:
+
+/wp-content/
+/wp-content/plugins/woocommerce/
+
+Esto confirma que el sitio está desarrollado con WordPress + WooCommerce.
+
+#### Implicaciones arquitectónicas
+
+- Arquitectura basada en CMS.
+- Dependencia de múltiples plugins.
+- Alta flexibilidad mediante extensiones.
+- Posible sobrecarga técnica si no se gestiona adecuadamente.
+
+#### Análisis estratégico
+
+Novili está enfocado en un nicho premium y experiencia de marca. Su diseño está orientado a segmentación y posicionamiento, no a optimización operativa hiperlocal.
+
+### 3.5 Comparación Estratégica
+
+| Criterio | La Licorera | Licores Medellín | Novili | E-commerce LaLico |
+|----------|------------|------------------|--------|-------------------|
+| Tipo de solución | Desarrollo a medida | SaaS | CMS + Plugins | Desarrollo propio |
+| Control arquitectónico | Alto | Bajo | Medio | Total |
+| Dependencia externa | No | Sí | Parcial | No |
+| Enfoque | Nacional | Metropolitano | Nicho premium | Hiperlocal (Itagüí) |
+| Adaptación reglas locales | Baja | Media | Media | Alta |
+
+### 3.6 Conclusión del análisis
+
+Las soluciones analizadas evidencian tres enfoques tecnológicos distintos:
+
+- Desarrollo moderno a medida (Svelte).
+- Plataforma SaaS (Shopify).
+- CMS basado en plugins (WordPress + WooCommerce).
+
+Aunque todas permiten venta en línea, ninguna está diseñada específicamente para optimizar la operación de una licorera hiperlocal con reglas de negocio simplificadas.
+
+El proyecto E-commerce LaLico se diferencia al:
+
+- Diseñarse exclusivamente para el municipio de Itagüí.
+- Implementar reglas claras como domicilio fijo.
+- Permitir carga directa de comprobante de pago.
+- Reducir dependencia de WhatsApp.
+- Mantener control total sobre arquitectura y evolución futura.
+
+El objetivo no es competir por volumen nacional, sino por eficiencia operativa local y reducción de carga manual en el proceso de pedidos.
+
+
 
 ## SECCIÓN 3: USER STORY MAPPING Y BACKLOG DEL PRODUCTO
 
