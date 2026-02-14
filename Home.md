@@ -546,3 +546,116 @@ Representa la evidencia de transferencia cargada por el cliente.
 <img width="2230" height="527" alt="Untitled diagram-2026-02-10-131551" src="https://github.com/user-attachments/assets/1a49c4e3-33ee-4ed5-8d99-d5b11058a2dd" />
 
 ---
+# Arquitectura Headless (Shopify como motor de commerce)
+
+> Objetivo: tener un *frontend 100% custom* (UX/SEO/performance) mientras Shopify maneja lo pesado y sensible: *catálogo, carrito, checkout, pagos, impuestos, shipping, PCI*.
+
+---
+
+## 1) Componentes
+
+### 1.1 Frontend (Headless Storefront)
+*Recomendado:* Next.js (SSR/ISR) o Shopify Hydrogen.
+
+*Responsabilidades*
+- UI/UX custom (Home, PLP, PDP, CMS pages, Search, Cart)
+- Render SSR/ISR para SEO y performance
+- Integración con Storefront API (GraphQL)
+- Generar/actualizar carrito
+- Redirigir al checkout hosted de Shopify usando checkoutUrl
+
+*Tecnologías típicas*
+- Next.js + React + Tailwind/shadcn (o Hydrogen + Remix)
+- CDN/Edge caching (Vercel/Cloudflare)
+- Analytics (GA4, Segment, PostHog)
+
+---
+
+### 1.2 Shopify (Motor de commerce)
+*Piezas clave*
+- *Storefront API:* productos, colecciones, carrito, buyer identity, checkoutUrl
+- *Checkout (hosted):* pagos, impuestos, envíos, seguridad PCI
+- *Admin API:* operaciones internas (órdenes, fulfillment, inventario)
+- *Metafields / Metaobjects:* datos custom por producto/categoría/contenido
+- *Functions / Extensions:* reglas nativas (descuentos, personalización de checkout según plan)
+
+---
+
+### 1.3 Backend propio (BFF / Servicios)
+*Rol:* concentrar la lógica empresarial y las integraciones que no deben vivir en el frontend.
+
+*Responsabilidades*
+- Integraciones: ERP/OMS/WMS/CRM/DIAN/etc.
+- Reglas de negocio: pricing especial, cupos, políticas, SLA, validaciones
+- Orquestación de eventos (order paid/fulfilled/refunded)
+- Gestión de secretos y tokens (Admin API)
+- Rate limiting + caching server-side + observabilidad
+
+*Patrones recomendados*
+- BFF (Backend-for-Frontend): endpoints “a la medida” del frontend
+- Cola/event bus para procesamiento asíncrono (SQS/PubSub/Rabbit/Redis Streams)
+
+---
+
+### 1.4 Webhooks + Procesamiento asíncrono
+Shopify notifica eventos → tu backend valida firma HMAC → encola → workers procesan.
+
+*Eventos típicos*
+- orders/create, orders/paid, orders/fulfilled, refunds/create
+- inventory_levels/update
+- products/update
+
+---
+
+## 2) Flujos principales
+
+### 2.1 Navegación de catálogo
+1. Frontend consulta *Storefront API* (productos/colecciones/metafields)
+2. Render SSR/ISR + cache en CDN
+
+### 2.2 Carrito
+1. Frontend crea/actualiza carrito por *Storefront API*
+2. Guarda cartId (cookie/localStorage) + buyer identity si aplica
+3. Muestra disponibilidad/precio (ideal con caching y revalidación)
+
+### 2.3 Checkout
+1. Usuario hace clic “Pagar”
+2. Frontend obtiene checkoutUrl del carrito (Storefront API)
+3. Redirige a *Shopify hosted checkout*
+4. Pago y confirmación dentro de Shopify
+
+### 2.4 Post-compra (event-driven)
+1. Shopify dispara webhook (ej. orders/paid)
+2. Backend valida HMAC y encola evento
+3. Worker:
+   - sincroniza con ERP/OMS
+   - emite factura/DIAN si aplica
+   - dispara notificaciones (email/WhatsApp)
+   - registra trazabilidad
+
+---
+
+## 3) Diagrama (alto nivel)
+
+```mermaid
+flowchart LR
+  U[Usuario] --> FE[Frontend Headless<br/>Next.js / Hydrogen]
+  FE --> CDN[CDN / Edge Cache]
+  FE --> SF[Shopify Storefront API<br/>GraphQL]
+  FE -->|Redirect| CO[Shopify Checkout<br/>Hosted]
+
+  subgraph Shopify
+    SF
+    CO
+    ADM[Admin API<br/>GraphQL]
+    MF[Metafields/Metaobjects]
+    FN[Shopify Functions]
+    EXT[Extensions]
+  end
+
+  BE[Backend / BFF<br/>Reglas + Integraciones] <--> ADM
+  Shopify -->|Webhooks| BE
+
+  BE --> Q[(Queue/Event Bus)]
+  Q --> W[Workers]
+  W --> INT[ERP / OMS / WMS / DIAN / CRM]
