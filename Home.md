@@ -129,8 +129,9 @@ Se adjuntan evidencias de la reunión en el repositorio del proyecto:
 
 Las capturas de inspección de código y análisis visual de las plataformas evaluadas se encuentran disponibles en el siguiente documento:
 
-📄 Análisis de Competencia – Evidencias  
-https://raw.githubusercontent.com/masalgaro/licotienda/main/evidencias/sprint0/actas/ANALISIS%20DE%20COMPETENCIA%20IMAGENES%20.pdf
+- [Análisis de Competencia – Evidencias](https://raw.githubusercontent.com/masalgaro/licotienda/main/evidencias/sprint0/actas/ANALISIS%20DE%20COMPETENCIA%20IMAGENES%20.pdf)
+
+
 
 ---
 
