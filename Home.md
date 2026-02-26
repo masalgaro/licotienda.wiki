@@ -292,88 +292,43 @@ En concreto, la planeación del Sprint 1 es la siguiente:
 
 ## DISEÑO DE LA ARQUITECTURA
 
-### Alcance del MVP
+### Definición del MVP – Versión 1
 
-Incluye:
-- Sitio web corporativo
-- Catálogo de productos
-- Sistema de pedidos
-- Panel administrativo
+El **Producto Mínimo Viable (MVP V1)** corresponde a la primera versión funcional del sistema orientada a validar el flujo completo de pedido a domicilio con pago por transferencia y verificación manual.
 
-No incluye:
-- Integración con ERP
-- Automatización de redes sociales
-- Aplicación móvil
+Este MVP busca reducir la dependencia operativa de WhatsApp y centralizar la gestión de pedidos dentro de una plataforma web estructurada.
 
----
+####  Funcionalidades Incluidas
 
-# Sprint 0 – Definición del Producto  
-**Proyecto:** Página Web E-commerce – Licorera *La Lico*
+- Registro de usuarios clientes.
+- Autenticación básica para administrador.
+- Visualización del catálogo organizado por categorías.
+- Búsqueda y filtrado de productos.
+- Carrito de compras.
+- Generación de pedido a domicilio.
+- Cálculo automático de domicilio fijo ($6.000).
+- Ingreso de datos de entrega.
+- Selección de método de pago por transferencia (Nequi, Bancolombia, QR).
+- Carga de comprobante de pago.
+- Panel administrativo para:
+  - Gestión de productos (CRUD).
+  - Actualización de precios y disponibilidad.
+  - Validación manual de comprobantes.
+  - Cambio de estado del pedido.
 
-En este Sprint 0 el equipo se enfoca en la **definición del producto**, su alcance y el entendimiento del dominio del negocio.  
-No se esperan avances a nivel de desarrollo, únicamente documentación y organización del proyecto en la herramienta de gestión.
+####  Funcionalidades NO Incluidas en este MVP
 
----
+- Integración automática con pasarelas de pago.
+- Integración con ERP (Sigo).
+- Aplicación móvil nativa.
+- Automatización de marketing o redes sociales.
+- Notificaciones automáticas avanzadas.
 
-## Alcance del MVP
+####  Supuestos del MVP
 
-El **Producto Mínimo Viable (MVP)** corresponde a una página web tipo **e-commerce informativo** para la licorera *La Lico*, cuyo objetivo es mostrar los productos disponibles y facilitar el proceso de compra mediante **transferencia bancaria y contacto directo**.
-
-### Incluye
-- Página de inicio con información general de la licorera.
-- Catálogo de productos organizado por **categorías**.
-- Sección **“Sobre La Lico”** con información del negocio.
-- Sección **“Cómo comprar / Dónde transferir”** con instrucciones de pago.
-- Diseño **responsive** (móvil y escritorio).
-
-### No incluye
-- Pagos en línea automatizados.
-- Registro o autenticación de usuarios.
-- Gestión avanzada de inventario.
-- Módulo administrativo (considerado como posible mejora en futuros sprints).
-
----
-
-## Dimensiones del Sistema
-
-- **Usuarios concurrentes esperados:** 10 a 50.
-- **Usuarios totales estimados:** clientes locales de la licorera.
-- **Peticiones por segundo:** menos de 20.
-- **Tiempo de respuesta esperado:**
-  - Carga inicial: ≤ 3 segundos.
-  - Navegación interna: ≤ 2 segundos.
-
----
-
-## Requisitos No Funcionales
-
-### Usabilidad
-- Interfaz clara e intuitiva.
-- Navegación sencilla entre categorías.
-- Acceso a la información sin necesidad de registro.
-
-### Accesibilidad
-- Buen contraste de colores.
-- Tipografía legible.
-- Compatible con dispositivos móviles.
-
-### Seguridad
-- No se almacenan datos sensibles de pago.
-- Uso de conexión segura (HTTPS).
-- La información de pago se limita a mostrar datos de transferencia.
-
-### Disponibilidad
-- Disponibilidad esperada del 95%.
-- No se requiere alta tolerancia a fallos debido al bajo tráfico esperado.
-
-### Escalabilidad
-- Diseño preparado para futuras ampliaciones:
-  - Módulo administrativo.
-  - Gestión de inventario.
-  - Integración de pasarela de pagos.
-  - Base de datos de clientes.
-
----
+- La validación del pago es manual.
+- El inventario no se sincroniza automáticamente.
+- La cobertura se limita a domicilios en Itagüí.
 
 ## Modelado del Dominio (MVP sin login)
 
