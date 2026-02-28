@@ -274,7 +274,7 @@ El objetivo no es competir por volumen nacional, sino por eficiencia operativa l
 
 El User Story Mapping se realizó en Canva siguiendo las necesidades del cliente que fueron comentadas en las reuniones iniciales con el PO.
 
-<img width="1920" height="800" alt="User Story Mapping - Vista General" src="https://github.com/user-attachments/assets/530394be-c82e-40cb-be13-f9e3f7c2cf88" />
+<img width="1920" height="800" alt="User Story Mapping - Vista General" src="https://github.com/user-attachments/assets/cee7e160-5263-4895-b177-9ffffcc63549" />
 
 Se adjunta el [enlace](https://www.canva.com/design/DAHASqk6uY8/NMQlKnD22bAXxqWGN_Y_bw/edit?utm_content=DAHASqk6uY8&utm_campaign=designshare&utm_medium=link2&utm_source=sharebutton) en Canva para una mejor visualización.
 
@@ -288,7 +288,7 @@ Se incluye dentro del mismo backlog y en la segunda página del User Story Mappi
 
 En concreto, la planeación del Sprint 1 es la siguiente:
 
-<img width="1863" height="400" alt="image" src="https://github.com/user-attachments/assets/a55a783a-75fc-4df6-b65e-1875d7a8ed90" />
+<img width="1863" height="400" alt="image" src="https://github.com/user-attachments/assets/1f0b9119-dccc-4701-a867-e6264f5f8909" />
 
 ## DISEÑO DE LA ARQUITECTURA
 
