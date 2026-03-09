@@ -334,7 +334,11 @@ Este MVP busca reducir la dependencia operativa de WhatsApp y centralizar la ges
 ## ## Modelado del Dominio – MVP V1
 
 ### Decisión de diseño
-En el MVP no habrá inicio de sesión ni registro para los usuarios clientes solo el el panel admin. Por lo tanto, no se modela una entidad `Usuario/Cliente`.
+En el MVP no habrá registro obligatorio para los clientes. 
+Los usuarios podrán realizar compras directamente ingresando sus datos en el proceso de checkout.
+
+El inicio de sesión estará disponible únicamente para el administrador del sistema.
+
 Los datos necesarios para la entrega (nombre, teléfono y dirección) se almacenan en la entidad `Pedido`.
 
 ---
@@ -477,55 +481,4 @@ El proyecto utilizará **Git y GitHub** para el control de versiones, permitiend
 
 El frontend en React se comunicará con el backend mediante **API REST** utilizando solicitudes HTTP.
 
-## 2) Flujos principales
 
-### 2.1 Navegación de catálogo
-1. Frontend consulta *Storefront API* (productos/colecciones/metafields)
-2. Render SSR/ISR + cache en CDN
-
-### 2.2 Carrito
-1. Frontend crea/actualiza carrito por *Storefront API*
-2. Guarda cartId (cookie/localStorage) + buyer identity si aplica
-3. Muestra disponibilidad/precio (ideal con caching y revalidación)
-
-### 2.3 Checkout
-1. Usuario hace clic “Pagar”
-2. Frontend obtiene checkoutUrl del carrito (Storefront API)
-3. Redirige a *Shopify hosted checkout*
-4. Pago y confirmación dentro de Shopify
-
-### 2.4 Post-compra (event-driven)
-1. Shopify dispara webhook (ej. orders/paid)
-2. Backend valida HMAC y encola evento
-3. Worker:
-   - sincroniza con ERP/OMS
-   - emite factura/DIAN si aplica
-   - dispara notificaciones (email/WhatsApp)
-   - registra trazabilidad
-
----
-
-## 3) Diagrama (alto nivel)
-
-```mermaid
-flowchart LR
-  U[Usuario] --> FE[Frontend Headless<br/>Next.js / Hydrogen]
-  FE --> CDN[CDN / Edge Cache]
-  FE --> SF[Shopify Storefront API<br/>GraphQL]
-  FE -->|Redirect| CO[Shopify Checkout<br/>Hosted]
-
-  subgraph Shopify
-    SF
-    CO
-    ADM[Admin API<br/>GraphQL]
-    MF[Metafields/Metaobjects]
-    FN[Shopify Functions]
-    EXT[Extensions]
-  end
-
-  BE[Backend / BFF<br/>Reglas + Integraciones] <--> ADM
-  Shopify -->|Webhooks| BE
-
-  BE --> Q[(Queue/Event Bus)]
-  Q --> W[Workers]
-  W --> INT[ERP / OMS / WMS / DIAN / CRM]
