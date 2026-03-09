@@ -331,7 +331,7 @@ Este MVP busca reducir la dependencia operativa de WhatsApp y centralizar la ges
 - El inventario no se sincroniza automáticamente.
 - La cobertura se limita a domicilios en Itagüí.
 
-## ## Modelado del Dominio – MVP V1
+## Modelado del Dominio – MVP V1
 
 ### Decisión de diseño
 En el MVP no habrá registro obligatorio para los clientes. 
@@ -428,6 +428,60 @@ Representa la evidencia de transferencia cargada por el cliente.
 <!-- ![Diagrama] -->
 
 ## Descripción de los componentes del sistema (MVP)
+### Componentes principales del sistema
+
+El sistema está compuesto por los siguientes componentes principales:
+
+#### Frontend (Aplicación Web)
+
+El frontend será una aplicación web desarrollada en **React**, responsable de:
+
+- mostrar el catálogo de productos
+- gestionar el carrito de compras
+- permitir el proceso de checkout
+- capturar los datos del cliente
+- permitir la carga del comprobante de pago
+
+El frontend consumirá la API expuesta por el backend mediante solicitudes HTTP.
+
+---
+
+#### Backend (API)
+
+El backend será desarrollado en **Django** utilizando **Django REST Framework**.
+
+El backend será responsable de:
+
+- gestionar el catálogo de productos
+- registrar pedidos
+- calcular totales
+- gestionar inventario
+- validar comprobantes de pago
+- manejar autenticación del administrador
+
+El backend expondrá una **API REST** consumida por el frontend.
+
+---
+
+#### Base de datos
+
+La base de datos será **PostgreSQL**, gestionada mediante **Supabase**.
+
+Aquí se almacenará la información principal del sistema:
+
+- productos
+- categorías
+- pedidos
+- items de pedido
+- comprobantes de pago
+
+---
+
+#### Almacenamiento de archivos
+
+Las imágenes de productos y los comprobantes de pago serán almacenados en **Supabase Storage**.
+
+Esto permitirá almacenar archivos y obtener URLs seguras para su acceso desde la aplicación.
 
 ## Stack Tecnológico
 
@@ -480,5 +534,15 @@ El proyecto utilizará **Git y GitHub** para el control de versiones, permitiend
 ### Comunicación entre servicios
 
 El frontend en React se comunicará con el backend mediante **API REST** utilizando solicitudes HTTP.
+
+### Arquitectura de software
+
+El sistema seguirá un enfoque de arquitectura por capas, separando claramente:
+
+- capa de presentación (React)
+- capa de aplicación / API (Django REST)
+- capa de persistencia (PostgreSQL)
+
+Esto facilita la mantenibilidad del sistema y permite escalar cada componente de manera independiente.
 
 
