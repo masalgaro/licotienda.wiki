@@ -66,8 +66,8 @@ El MVP se enfocará únicamente en domicilios. La opción de recogida en tienda 
 4. El sistema calcula el total incluyendo domicilio fijo ($6.000)  
 5. Ingresa datos personales (nombre, teléfono, dirección)  
 6. Selecciona método de pago por transferencia  
-7. Carga comprobante de pago  
-8. Pedido queda en estado **Pendiente de verificación**
+7. Carga comprobante de pago 
+8. El sistema mostrará un mensaje indicando que el pedido ha sido registrado y será procesado una vez el pago sea verificado por el administrador.
 
 ### Flujo del Administrador
 
@@ -151,6 +151,7 @@ Las capturas de inspección de código y análisis visual de las plataformas eva
 | RF10 | El administrador debe poder gestionar productos y precios |
 | RF11 | El administrador debe poder marcar productos como agotados |
 | RF12 | El administrador debe poder validar pagos y cambiar estados |
+| RF13 | El sistema debe permitir realizar compras sin necesidad de registro obligatorio |
 
 ---
 ## 3. Análisis de la Competencia
@@ -300,7 +301,7 @@ Este MVP busca reducir la dependencia operativa de WhatsApp y centralizar la ges
 
 ####  Funcionalidades Incluidas
 
-- Registro de usuarios clientes.
+- Compra sin registro obligatorio para el cliente.
 - Autenticación básica para administrador.
 - Visualización del catálogo organizado por categorías.
 - Búsqueda y filtrado de productos.
@@ -330,10 +331,10 @@ Este MVP busca reducir la dependencia operativa de WhatsApp y centralizar la ges
 - El inventario no se sincroniza automáticamente.
 - La cobertura se limita a domicilios en Itagüí.
 
-## Modelado del Dominio (MVP sin login)
+## ## Modelado del Dominio – MVP V1
 
 ### Decisión de diseño
-En el MVP no habrá inicio de sesión ni registro. Por lo tanto, no se modela una entidad `Usuario/Cliente`.
+En el MVP no habrá inicio de sesión ni registro para los usuarios clientes solo el el panel admin. Por lo tanto, no se modela una entidad `Usuario/Cliente`.
 Los datos necesarios para la entrega (nombre, teléfono y dirección) se almacenan en la entidad `Pedido`.
 
 ---
@@ -424,143 +425,57 @@ Representa la evidencia de transferencia cargada por el cliente.
 
 ## Descripción de los componentes del sistema (MVP)
 
-### 1) Frontend Cliente (Web pública)
+## Stack Tecnológico
 
-**Responsabilidad:** mostrar la licorera (info), catálogo por categorías, búsqueda, carrito y checkout.
-**Funciones clave:**
+El sistema será construido utilizando una arquitectura moderna basada en separación entre frontend, backend y base de datos.
 
-* Listar productos/categorías y disponibilidad.
-* Carrito (agregar/quitar/cantidades).
-* Checkout: datos de entrega + selección de método de transferencia + subir comprobante.
-  **Integra con:** API Backend (catálogo, pedidos, upload comprobante).
+### Frontend
 
-### 2) Frontend Administrador (Panel)
+El frontend será desarrollado utilizando **React**, una librería de JavaScript para construir interfaces de usuario dinámicas y basadas en componentes.
 
-**Responsabilidad:** operar el negocio sin WhatsApp manual.
-**Funciones clave:**
+React permitirá:
 
-* Login admin.
-* CRUD de productos (precio, disponibilidad, categorías, imágenes).
-* Ver pedidos, ver comprobantes, cambiar estados (pendiente/confirmado/prep/despachado/entregado/cancelado).
-  **Integra con:** API Backend (admin endpoints).
+- Construcción de interfaces reutilizables
+- Experiencia de usuario fluida
+- Integración sencilla con APIs REST
+- Adaptación responsive a dispositivos móviles y escritorio
 
-### 3) API Backend (Aplicación / Servidor)
+### Backend
 
-**Responsabilidad:** lógica de negocio y orquestación.
-**Funciones clave:**
+El backend será desarrollado con **Django**, un framework web de Python que permite construir aplicaciones seguras y escalables.
 
-* Exponer endpoints REST/GraphQL (según stack).
-* Validar reglas: domicilio fijo ($6.000), cobertura/horarios, +18 (check y política), estados del pedido.
-* Manejar autenticación y autorización (admin).
-* Registrar pedidos, items, cliente, estado, y referencia al comprobante.
-  **Integra con:** Base de datos, almacenamiento de archivos, servicio de notificaciones.
+Se utilizará **Django REST Framework (DRF)** para exponer una API REST que será consumida por el frontend.
 
-### 4) Servicio de Catálogo (módulo dentro del backend)
+El backend será responsable de:
 
-**Responsabilidad:** productos y categorías.
-**Datos:** Producto(id, nombre, precio, categoría, imagen, disponibilidad).
-**Operaciones:** listar/buscar/filtrar; admin CRUD.
+- gestionar el catálogo de productos
+- registrar pedidos
+- calcular totales
+- gestionar inventario
+- validar comprobantes de pago
+- manejar autenticación del administrador
 
-### 5) Servicio de Pedidos (módulo dentro del backend)
+### Base de datos
 
-**Responsabilidad:** ciclo de vida del pedido.
-**Datos:** Pedido, OrderItems, Customer (nombre/teléfono/dirección), estado, costo domicilio.
-**Operaciones:** crear pedido, calcular total, asignar estado inicial, historial de estados.
+La base de datos será **PostgreSQL**, gestionada mediante **Supabase**.
 
-### 6) Servicio de Pagos por Transferencia (módulo)
+Supabase permitirá:
 
-**Responsabilidad:** **no procesa pagos**, solo gestiona “evidencia de transferencia”.
-**Operaciones:** recibir carga de comprobante, asociarlo al pedido, exponerlo al admin para verificación.
-**Integraciones:** almacenamiento de archivos (S3/Supabase/Cloudinary/etc.).
-**Nota:** no guardar datos sensibles; solo imagen/archivo y metadatos mínimos.
+- almacenamiento persistente de datos
+- escalabilidad sin administración manual de servidores
+- acceso seguro a la base de datos
 
-### 7) Almacenamiento de Archivos (Comprobantes e Imágenes)
+### Almacenamiento de archivos
 
-**Responsabilidad:** guardar imágenes de productos y comprobantes.
-**Ejemplos:** S3, Cloudinary, Supabase Storage, Firebase Storage.
-**Salida:** URL segura (idealmente con control de acceso para comprobantes).
+Las imágenes de productos y los comprobantes de pago serán almacenados utilizando **Supabase Storage**, que permite gestionar archivos y generar URLs seguras para su acceso.
 
-### 8) Base de Datos
+### Control de versiones
 
-**Responsabilidad:** persistencia central.
-**Tablas típicas:** products, categories, orders, order_items, customers, payment_proofs, admin_users, order_status_history.
-**Ejemplo:** PostgreSQL/MySQL.
+El proyecto utilizará **Git y GitHub** para el control de versiones, permitiendo trabajo colaborativo y seguimiento de cambios.
 
-### 9) Servicio de Notificaciones (opcional pero útil)
+### Comunicación entre servicios
 
-**Responsabilidad:** avisos de “pedido creado” / “pedido verificado” al negocio o al cliente.
-**Canales:** WhatsApp (vía proveedor), email, SMS.
-**MVP realista:** al menos notificación interna al admin (dashboard) y opcional WhatsApp al negocio.
-
-### 10) Integraciones externas (pasivas)
-
-* **Nequi / Bancolombia / QR:** el sistema **solo muestra instrucciones**; no integra pago automático en MVP.
-* **WhatsApp:** solo para notificaciones (si lo implementan).
-
-## Diagrama de componentes del sistema
-<img width="2230" height="527" alt="Untitled diagram-2026-02-10-131551" src="https://github.com/user-attachments/assets/1a49c4e3-33ee-4ed5-8d99-d5b11058a2dd" />
-
----
-# Arquitectura Headless (Shopify como motor de commerce)
-
-> Objetivo: tener un *frontend 100% custom* (UX/SEO/performance) mientras Shopify maneja lo pesado y sensible: *catálogo, carrito, checkout, pagos, impuestos, shipping, PCI*.
-
----
-
-## 1) Componentes
-
-### 1.1 Frontend (Headless Storefront)
-*Recomendado:* Next.js (SSR/ISR) o Shopify Hydrogen.
-
-*Responsabilidades*
-- UI/UX custom (Home, PLP, PDP, CMS pages, Search, Cart)
-- Render SSR/ISR para SEO y performance
-- Integración con Storefront API (GraphQL)
-- Generar/actualizar carrito
-- Redirigir al checkout hosted de Shopify usando checkoutUrl
-
-*Tecnologías típicas*
-- Next.js + React + Tailwind/shadcn (o Hydrogen + Remix)
-- CDN/Edge caching (Vercel/Cloudflare)
-- Analytics (GA4, Segment, PostHog)
-
----
-
-### 1.2 Shopify (Motor de commerce)
-*Piezas clave*
-- *Storefront API:* productos, colecciones, carrito, buyer identity, checkoutUrl
-- *Checkout (hosted):* pagos, impuestos, envíos, seguridad PCI
-- *Admin API:* operaciones internas (órdenes, fulfillment, inventario)
-- *Metafields / Metaobjects:* datos custom por producto/categoría/contenido
-- *Functions / Extensions:* reglas nativas (descuentos, personalización de checkout según plan)
-
----
-
-### 1.3 Backend propio (BFF / Servicios)
-*Rol:* concentrar la lógica empresarial y las integraciones que no deben vivir en el frontend.
-
-*Responsabilidades*
-- Integraciones: ERP/OMS/WMS/CRM/DIAN/etc.
-- Reglas de negocio: pricing especial, cupos, políticas, SLA, validaciones
-- Orquestación de eventos (order paid/fulfilled/refunded)
-- Gestión de secretos y tokens (Admin API)
-- Rate limiting + caching server-side + observabilidad
-
-*Patrones recomendados*
-- BFF (Backend-for-Frontend): endpoints “a la medida” del frontend
-- Cola/event bus para procesamiento asíncrono (SQS/PubSub/Rabbit/Redis Streams)
-
----
-
-### 1.4 Webhooks + Procesamiento asíncrono
-Shopify notifica eventos → tu backend valida firma HMAC → encola → workers procesan.
-
-*Eventos típicos*
-- orders/create, orders/paid, orders/fulfilled, refunds/create
-- inventory_levels/update
-- products/update
-
----
+El frontend en React se comunicará con el backend mediante **API REST** utilizando solicitudes HTTP.
 
 ## 2) Flujos principales
 
