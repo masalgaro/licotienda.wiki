@@ -546,3 +546,20 @@ El sistema seguirá un enfoque de arquitectura por capas, separando claramente:
 Esto facilita la mantenibilidad del sistema y permite escalar cada componente de manera independiente.
 
 
+
+
+
+
+
+
+
+## Mockups 
+<img width="1919" height="1079" alt="image" src="https://github.com/user-attachments/assets/1c60353b-cec9-4be1-9a8e-18c0b87de0a6" />
+<img width="1919" height="1034" alt="image" src="https://github.com/user-attachments/assets/21665364-63c1-4593-a71b-3bfd17fa30d4" />
+<img width="1919" height="1033" alt="image" src="https://github.com/user-attachments/assets/a8cabacb-96bb-4543-922a-37e5fdfe90b1" />
+<img width="1919" height="1036" alt="image" src="https://github.com/user-attachments/assets/a105bf3a-d2aa-4d00-a014-dde7c7acb2c0" />
+<img width="1919" height="1031" alt="image" src="https://github.com/user-attachments/assets/36963ab6-9412-412e-9a42-f8f2bd38ed41" />
+<img width="1919" height="1044" alt="image" src="https://github.com/user-attachments/assets/b77f8eb9-acfb-4ca9-9bfe-8c647abc3fdc" />
+
+
+
