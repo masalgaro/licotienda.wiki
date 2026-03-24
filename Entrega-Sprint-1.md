@@ -79,8 +79,16 @@ Personas sociales que buscan organizar eventos casuales durante la semana, siemp
 
 # Producto o Servicio
 ## Descripción
+"La Lico" es una plataforma de e-commerce diseñada específicamente para digitalizar y escalar las ventas de un negocio tradicional de licores. El producto principal es una tienda virtual con un flujo transaccional completo: desde la exploración dinámica de catálogos filtrados hasta un carrito de compras interactivo.
+
+Resolución del problema del cliente: Elimina la fricción de los registros largos al implementar un sistema de compras rápido ("checkout-lookup") basado únicamente en el número de teléfono celular del cliente, recordando sus direcciones pasadas. A su vez, le resuelve al dueño de la licorera el problema de logística y gestión manual al entregarle un Panel Administrativo (Backend) privado donde puede ejecutar un CRUD completo de inventarios, editar precios y marcar el estado "agotado" de cualquier licor para que desaparezca de la tienda en tiempo real.
 
 ## Propuesta de Valor
+
+Nuestra propuesta de valor se enfoca en "Fricción cero para el comprador y Control absoluto para el administrador".
+
+Beneficios clave: A diferencia de una tienda genérica, "La Lico" ofrece una experiencia estéticamente premium que no obliga al cliente a recordar contraseñas, permitiéndole además subir sus comprobantes de transferencia directo en la plataforma para validación. Para el propietario, la propuesta de valor es contar con un software altamente escalable de calidad empresarial (fundamentado en Arquitectura Hexagonal), que le permite tener su stock de bebidas bajo control sin necesitar conocimientos técnicos, mejorando dramáticamente la retención de clientes físicos que ahora comprarán en formato digital.
+
 
 ---
 
