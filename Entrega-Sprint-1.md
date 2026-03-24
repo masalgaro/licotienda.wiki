@@ -120,7 +120,7 @@ Cada caso de prueba debe seguir la estructura: **Dada la situación [escenario],
 * **Evento:** Cuando el cliente hace clic en el enlace de Instagram o WhatsApp.
 * **Resultado Esperado:** Se debe abrir una nueva pestaña en el navegador con el perfil de LALICO o el chat directo hacia el número configurado en `settings.py`.
 
-## Ejecución de Pruebas y Reporte de Errores
+## Ejecución de Pruebas, Reporte de Errores y Conexión HU-CP-Errores
 Las evidencias en completo se pueden encontrar dentro de la carpeta `docs` con el fin de una lectura más completa y detallada, aquí se presenta un resumen de cada reporte.
 
 
@@ -414,4 +414,3 @@ Durante las pruebas se detectaron **6 fallos de alta criticidad** y **2 fallos d
 6. **Fallo (Bajo):** Alerta tardía de Stock al momento de pagar.
    * *Solución:* Creación de un API intermedio para Validaciones Tempranas de Carrito.
 
-## Conexión HU-CP-Errores
