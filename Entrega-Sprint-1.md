@@ -422,3 +422,9 @@ Durante las pruebas se detectaron **6 fallos de alta criticidad** y **2 fallos d
 6. **Fallo (Bajo):** Alerta tardía de Stock al momento de pagar.
    * *Solución:* Creación de un API intermedio para Validaciones Tempranas de Carrito.
 
+# Explicación/Estrategia de Ramas (Git Branching Strategy)
+Para este ciclo del proyecto decidimos emplear una estrategia ágil inspirada en Trunk-Based Development. En lugar de usar el clásico y laborioso GitFlow, decidimos que cada desarrollador (Kevin, Miguel, Mateo y David) manejaría ramas locales de corta duración (feature/inventario, feature/carrito, etc.).
+
+Sin embargo, la estrategia clave que acordamos al subir el código a GitHub fue integrar los módulos a la rama principal (main) utilizando 'Squash and Merge'. Esta técnica comprime el historial de los commits de nuestras ramas de desarrollo y los fusiona como un solo avance directo sobre main. Elegimos esta estrategia deliberadamente porque nos permite mantener un árbol git log completamente lineal y limpio, evitando el ruido visual de decenas de 'merge commits' entrecruzados o ramas fantasmas abandonadas. Así garantizamos que la rama principal siempre contiene una versión funcional y estable del último módulo acoplado".
+
+
