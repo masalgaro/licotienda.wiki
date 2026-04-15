@@ -469,5 +469,33 @@ como variables no usadas.
 <img width="505" height="111" alt="evidencia lint" src="https://github.com/user-attachments/assets/30315923-4e71-4064-8c29-561b6c205021" />
 
 
+
+
+## Backlog y Ceremonias — Criterio 4.3
+
+**Observación del profesor:** *"No vi ceremonias"*
+
+Tomaremos la retroalimentación y ademas de reuniones documentaremos las ceremonias o daily asincronos de mensajes entre los miembros del grupo para el Sprint 2 quedan registradas en la página
+[Entrega Sprint 2](./Entrega-Sprint-2).
+
+---
+
+## Ejecución de Pruebas — Criterio 2.2
+
+**Observación del profesor:** *"¿Podríamos tener evidencias?"*
+
+Tomaremos la retroalimentación Para el Sprint 2 la ejecución de pruebas se documenta con capturas de
+pantalla y resultados en la página cuando se obtenga el error y no solo de cuando ya esta solucionado [Entrega Sprint 2](./Entrega-Sprint-2).
+
+---
+
+## Observación General
+
+**Observación del profesor:** *"Se debe tener todos los prerrequisitos como
+el servidor corriendo antes del espacio de la presentación"*
+
+Para el Sprint 2: backend y frontend se inician mínimo 10 minutos antes
+de la presentación y se verifica conectividad antes de entrar a la sala.
+
 ---
 
