@@ -462,5 +462,12 @@ como variables no usadas.
 - `fix(frontend): resolve all ESLint errors - remove unused imports and variables`
 - `fix(eslint): remove motion hacks and configure React plugin for JSX detection`
 
+**Evidencias**
+
+<img width="493" height="77" alt="evidencia ruff" src="https://github.com/user-attachments/assets/97174fbe-4d28-4508-b61d-951e29f9d0c3" />
+
+<img width="505" height="111" alt="evidencia lint" src="https://github.com/user-attachments/assets/30315923-4e71-4064-8c29-561b6c205021" />
+
+
 ---
 
