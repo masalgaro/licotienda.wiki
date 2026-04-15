@@ -428,3 +428,66 @@ Para este ciclo del proyecto decidimos emplear una estrategia ágil inspirada en
 Sin embargo, la estrategia clave que acordamos al subir el código a GitHub fue integrar los módulos a la rama principal (main) utilizando 'Squash and Merge'. Esta técnica comprime el historial de los commits de nuestras ramas de desarrollo y los fusiona como un solo avance directo sobre main. Elegimos esta estrategia deliberadamente porque nos permite mantener un árbol git log completamente lineal y limpio, evitando el ruido visual de decenas de 'merge commits' entrecruzados o ramas fantasmas abandonadas. Así garantizamos que la rama principal siempre contiene una versión funcional y estable del último módulo acoplado".
 
 
+# Correcciones Post-Evaluación Sprint 1
+
+> **Nota obtenida:** 4.06 / 5.0
+> Las siguientes correcciones fueron implementadas al inicio del Sprint 2
+> en respuesta directa a las observaciones de la evaluación.
+
+---
+
+## Calidad del Software — Criterios 3.1 y 3.2
+
+**Observación del profesor:** *"No lo vi"*
+
+**Problema identificado:** Durante el demo, ESLint fallaba con 14 errores en
+8 archivos del frontend. La causa raíz era que `eslint.config.js` no tenía
+configurado `eslint-plugin-react`, por lo que ESLint no reconocía el uso de
+componentes importados en JSX (ej: `motion` de framer-motion), reportándolos
+como variables no usadas.
+
+**Correcciones aplicadas:**
+
+- Se añadió `react/jsx-uses-vars` en `eslint.config.js` para que ESLint
+  reconozca correctamente imports usados en JSX.
+- Se eliminaron variables e imports declarados pero nunca referenciados en
+  `InventoryAdminPage.jsx`, `Contact.jsx`, `Checkout.jsx` y `OrdersAdminPage.jsx`.
+- Ruff en backend sin cambios — ya estaba limpio.
+
+**Resultado final:**
+- `npm run lint` → **0 errors, 0 warnings**
+- `python -m ruff check .` → **All checks passed!**
+
+**Commits:**
+- `fix(frontend): resolve all ESLint errors - remove unused imports and variables`
+- `fix(eslint): remove motion hacks and configure React plugin for JSX detection`
+
+---
+
+## Backlog y Ceremonias — Criterio 4.3
+
+**Observación del profesor:** *"No vi ceremonias"*
+
+Las ceremonias del Sprint 2 quedan registradas en la página
+[Entrega Sprint 2](./Entrega-Sprint-2).
+
+---
+
+## Ejecución de Pruebas — Criterio 2.2
+
+**Observación del profesor:** *"¿Podríamos tener evidencias?"*
+
+Para el Sprint 2 la ejecución de pruebas se documenta con capturas de
+pantalla y resultados en la página [Entrega Sprint 2](./Entrega-Sprint-2).
+
+---
+
+## Observación General
+
+**Observación del profesor:** *"Se debe tener todos los prerrequisitos como
+el servidor corriendo antes del espacio de la presentación"*
+
+Para el Sprint 2: backend y frontend se inician mínimo 10 minutos antes
+de la presentación y se verifica conectividad antes de entrar a la sala.
+
+
