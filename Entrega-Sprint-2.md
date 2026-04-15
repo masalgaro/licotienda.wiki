@@ -175,3 +175,213 @@ Enforced por ESLint + Prettier (100 chars, 4 espacios, single quotes).
 | `fix(frontend): resolve all ESLint errors` | Corrección calidad Sprint 1 |
 | `fix(eslint): configure React plugin for JSX detection` | Corrección causa raíz ESLint |
 | `fix(ventas): correct order total display and clean up OrdersAdminPage` | Fix panel admin pedidos |
+
+---
+
+# 3. Protocolo de Pruebas de Usabilidad
+
+> **Nota:** El protocolo se planea en el Sprint 2. 
+> La ejecución se realizará durante el Sprint 3.
+
+## Nombre del Proyecto
+La Lico — Plataforma B2C de licores y snacks, Itagüí
+
+## Objetivo Principal
+Evaluar la usabilidad de la aplicación web La Lico para garantizar una 
+experiencia eficaz, eficiente y satisfactoria para los usuarios finales, 
+tanto clientes como administrador del negocio.
+
+---
+
+## Logística de la Prueba
+
+- **Lugar:** Barrio Calatrava, Itagüí — sede del negocio La Lico
+- **Fecha:** A definir en Sprint 3
+- **Duración:** 45 minutos por sesión aproximadamente
+- **Personas:**
+  - 2 moderadores (integrantes del equipo — Kevin y Miguel)
+  - 1 observador tomando notas (integrante del equipo)
+  - 3 a 5 usuarios de prueba (clientes reales o potenciales del sector)
+- **Equipos:**
+  - 1 computador con la aplicación corriendo localmente
+  - Cronómetro (celular)
+  - Grabación de pantalla (OBS o herramienta similar)
+
+---
+
+## Flujo de Actividades de una Sesión
+
+1. Adecuación del equipo y verificación técnica (servidores corriendo, 
+   datos de prueba cargados).
+2. Contextualización del usuario: explicar que se evalúa la aplicación, 
+   no al usuario. No hay respuestas correctas ni incorrectas.
+3. Ejecución de la sesión: realización de tareas y preguntas asociadas.
+4. Aplicación del cuestionario SUS al finalizar todas las tareas.
+5. Agradecimiento al usuario por su participación.
+
+---
+
+## Hipótesis, Tareas y Preguntas
+
+### Hipótesis 1: Proceso de compra sin fricción
+
+**Hipótesis:** Si el flujo de compra está bien señalizado, el usuario 
+podrá agregar un producto al carrito y completar el checkout con 
+información de domicilio en menos de 3 minutos sin ayuda externa.
+
+**Pregunta previa:**
+- ¿Has comprado alguna vez en una tienda virtual? ¿Cómo fue tu experiencia?
+
+**Tarea:**
+> Escenario: Quieres pedir una Cerveza Águila Latón 473ml a domicilio 
+> en tu dirección. Tienes dinero para pagar en efectivo.
+>
+> Instrucción: Realiza el pedido completo desde la tienda, incluyendo 
+> tu dirección y número de teléfono.
+
+**Preguntas posteriores:**
+- ¿Hubo algún paso donde no supiste qué hacer? ¿Cuál?
+- ¿La información que te pedía el formulario era clara?
+
+**Criterio de evaluación:**
+- 3 de 5 usuarios completan la tarea en menos de 3 minutos sin pedir ayuda.
+- 3 de 5 usuarios no cometen errores en el formulario de domicilio.
+
+---
+
+### Hipótesis 2: Búsqueda por categorías eficiente
+
+**Hipótesis:** Si las categorías están bien etiquetadas y visibles, 
+el usuario encontrará productos de una categoría específica en 
+menos de 30 segundos.
+
+**Pregunta previa:**
+- Cuando buscas algo en una tienda online, ¿cómo lo buscas normalmente?
+
+**Tarea:**
+> Escenario: Solo quieres ver los rones disponibles en la tienda.
+>
+> Instrucción: Encuentra todos los productos de la categoría "Rones" 
+> sin usar la barra de búsqueda por nombre.
+
+**Preguntas posteriores:**
+- ¿Fue fácil encontrar la categoría?
+- ¿Cambiarías algo de cómo están organizados los productos?
+
+**Criterio de evaluación:**
+- 4 de 5 usuarios completan la tarea en menos de 30 segundos.
+
+---
+
+### Hipótesis 3: Visibilidad del stock
+
+**Hipótesis:** Si el stock del producto es visible y comprensible en 
+la vista de catálogo, el usuario identificará si un producto está 
+disponible o agotado sin necesidad de intentar agregarlo al carrito.
+
+**Pregunta previa:**
+- ¿Te ha pasado querer comprar algo en línea y que te digan que no hay 
+  disponibilidad solo hasta el final del proceso?
+
+**Tarea:**
+> Escenario: Antes de decidir qué pedir, quieres saber qué productos 
+> están disponibles y cuáles están agotados.
+>
+> Instrucción: Sin agregar nada al carrito, dinos si hay algún producto 
+> agotado en la tienda y cuántas unidades hay de Aguardiente Antioqueño.
+
+**Preguntas posteriores:**
+- ¿Fue fácil encontrar esa información?
+- ¿Dónde buscaste primero?
+
+**Criterio de evaluación:**
+- 4 de 5 usuarios identifican correctamente el stock en menos de 20 segundos.
+
+---
+
+### Hipótesis 4: Proceso de pago por transferencia comprensible
+
+**Hipótesis:** Si las instrucciones de pago por transferencia son claras 
+y el proceso de subir el comprobante es intuitivo, el usuario completará 
+el pago sin confusión en menos de 2 minutos.
+
+**Pregunta previa:**
+- ¿Has pagado alguna vez por transferencia bancaria en una tienda online?
+
+**Tarea:**
+> Escenario: Quieres pagar tu pedido por transferencia bancaria 
+> con Bancolombia.
+>
+> Instrucción: Selecciona transferencia como método de pago, 
+> revisa los datos bancarios y sube una imagen cualquiera como 
+> si fuera tu comprobante.
+
+**Preguntas posteriores:**
+- ¿Los datos bancarios estaban claros y fáciles de encontrar?
+- ¿Sabías en qué momento debías subir el comprobante?
+
+**Criterio de evaluación:**
+- 3 de 5 usuarios completan la tarea en menos de 2 minutos.
+- 3 de 5 usuarios no necesitan releer las instrucciones más de una vez.
+
+---
+
+### Hipótesis 5: Satisfacción general con la experiencia
+
+**Hipótesis:** Si la interfaz es visualmente consistente y fácil de 
+navegar, los usuarios reportarán una experiencia positiva con un 
+puntaje SUS igual o superior a 68.
+
+**Criterio de evaluación:**
+- Puntaje SUS promedio ≥ 68 puntos sobre 100.
+
+---
+
+## Cuestionario SUS — System Usability Scale
+
+*Aplicar al finalizar todas las tareas.*  
+*Escala: 1 (Totalmente en desacuerdo) → 5 (Totalmente de acuerdo)*
+
+| # | Afirmación | Tipo |
+|---|---|---|
+| 1 | Me gustaría usar esta aplicación con frecuencia | Normal |
+| 2 | Encontré la aplicación innecesariamente compleja | Inversa |
+| 3 | Consideré que la aplicación era fácil de usar | Normal |
+| 4 | Necesité ayuda de alguien para usar la aplicación | Inversa |
+| 5 | Las funciones de la aplicación estaban bien integradas | Normal |
+| 6 | Me pareció que la aplicación tenía demasiada inconsistencia | Inversa |
+| 7 | Aprendí a usar la aplicación rápidamente | Normal |
+| 8 | Encontré la aplicación engorrosa de usar | Inversa |
+| 9 | Me sentí seguro usando la aplicación | Normal |
+| 10 | Necesité aprender muchas cosas nuevas antes de poder usarla | Inversa |
+
+**Cálculo del puntaje:**
+`Score = (Σ puntos ajustados − 10) × 2.5`
+
+- Ítems normales: puntaje directo (1–5)
+- Ítems inversos: puntaje invertido (5 − valor + 1)
+- Resultado ≥ 68 → experiencia positiva ✅
+
+---
+
+# 4. Ceremonias
+
+> *Esta sección se completa durante el Sprint 2.*
+
+## Sprint Planning
+*Pendiente — evidencias en progreso*
+
+## Dailies
+*Pendiente — evidencias en progreso*
+
+## Sprint Review con el cliente
+*Reunión agendada con Sebastián — jueves de esta semana*
+
+## Retrospectiva Sprint 1
+*En la reunión con el profesor Sebastián la dió*
+
+---
+
+# 5. Pruebas Automáticas de Software
+
+> *Esta sección se completa al final del Sprint 2.*
