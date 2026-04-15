@@ -10,6 +10,7 @@
 
 Costos estimados para llevar el producto al mercado, considerando que el 
 negocio ya cuenta con infraestructura física establecida.
+### Presupuesto Pre-Operación
 
 | Rubro | Unidad | Costo Unitario | Cantidad | Subtotal |
 |---|---|---|---|---|
@@ -18,40 +19,19 @@ negocio ya cuenta con infraestructura física establecida.
 | **EQUIPOS** | | | | |
 | Computadores (propios del equipo) | Unidad | $0 | 4 | $0 |
 | **LICENCIAS Y ACTIVOS DIGITALES** | | | | |
-| Dominio .com (1 año) | Año | $50.000 | 1 | $50.000 |
+| Dominio .com (1 año) | Año | $55.000 | 1 | $55.000 |
 | Hosting — DigitalOcean Droplet básico | Mes | $25.000 | 4 | $100.000 |
-| Almacenamiento de imágenes (media files) | Mes | $10.000 | 4 | $40.000 |
+| Almacenamiento de imágenes (media files) | Mes | $15.000 | 4 | $60.000 |
 | **REGISTRO DE PROPIEDAD INTELECTUAL** | | | | |
-| Registro de marca ante SIC | Trámite | $1.200.000 | 1 | $1.200.000 |
+| Registro de marca ante SIC | Trámite | $1.325.000 | 1 | $1.325.000 |
 | **PUBLICIDAD** | | | | |
-| Pauta inicial en Instagram/Meta | Campaña | $150.000 | 1 | $150.000 |
-| Diseño de piezas gráficas | Paquete | $200.000 | 1 | $200.000 |
-| **TOTAL** | | | | **$1.740.000** |
+| Pauta inicial en Instagram/Meta | Campaña | $200.000 | 1 | $200.000 |
+| Diseño de piezas gráficas | Paquete | $300.000 | 1 | $300.000 |
+| **TOTAL** | | | | **$2.040.000** |
 
 > Nota: El desarrollo fue realizado por estudiantes universitarios como 
 > proyecto académico, por lo que el costo de personal es $0 en esta fase.
 > En una operación real, este rubro sería el más significativo.
-
----
-
-### Presupuesto de Operación
-
-#### Costos Fijos (mensuales)
-
-| Rubro | Valor mensual |
-|---|---|
-| Hosting servidor (DigitalOcean básico) | $25.000 |
-| Almacenamiento de imágenes (media) | $10.000 |
-| Dominio (prorrateado mensual) | $4.200 |
-| **Total costos fijos** | **$39.200** |
-
-#### Costos Variables (por transacción/cliente)
-
-| Rubro | Valor por unidad |
-|---|---|
-| Comisión pasarela de pago (si se implementa) | 2.9% + $900 por transacción |
-| Soporte técnico por incidente | $50.000 por hora |
-| Actualización de catálogo (carga masiva) | $0 — autogestionado por el admin |
 
 ---
 
