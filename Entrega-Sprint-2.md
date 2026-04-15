@@ -86,3 +86,92 @@ negocio ya cuenta con infraestructura física establecida.
 | R5 | Documentación técnica completa en Wiki y CLAUDE.md. Todo el código en repositorio compartido con acceso de todos los integrantes. |
 | R6 | Sesiones de demo con el cliente al final de cada sprint. Manual de usuario simple con capturas de pantalla. |
 | R7 | Gestión de cambios mediante backlog priorizado. Cambios tardíos se agregan al siguiente sprint, no al actual. |
+
+---
+
+# 2. Desarrollo MVP V2
+
+## Historias de Usuario — Sprint 2
+
+### Implementadas por Kevin y Miguel
+
+| HU | Descripción | Responsable | Estado |
+|---|---|---|---|
+| HU-13 | Buscar por categorías en el catálogo | Miguel | ✅ Completada |
+| HU-15 | Agregar categorías a productos | Kevin | ✅ Completada |
+| HU-17 | Ver cantidad de stock en producto | Kevin | ✅ Completada |
+| HU-18 | Incluir información del cliente en pedido a domicilio | Miguel | ✅ Completada |
+| HU-19 | Editar categorías de productos existentes | Kevin | ✅ Completada |
+| HU-22 | Eliminar categorías de productos | Kevin | ✅ Completada |
+
+### Implementadas por Mateo y David
+
+| HU | Descripción | Responsable | Estado |
+|---|---|---|---|
+| HU-16 | Agregar ofertas con rango de fechas y descuentos | Mateo + David | 🔄 En progreso |
+| HU-20 | Editar ofertas existentes | Mateo + David | 🔄 En progreso |
+| HU-21 | Listar ofertas activas para el cliente | Mateo + David | 🔄 En progreso |
+| HU-23 | Eliminar ofertas | Mateo + David | 🔄 En progreso |
+
+---
+
+## Gestión Técnica del Desarrollo
+
+### Estrategia de Ramas (Branching Strategy)
+
+Se mantiene la estrategia Trunk-Based Development con Squash and Merge 
+establecida en el Sprint 1.
+
+Para el Sprint 2 se creó la rama:
+`feature/sprint2-calidad-pedidos`
+
+Todos los integrantes trabajan sobre esta rama. Al finalizar el sprint 
+se integrará a `main` mediante un único Squash and Merge desde GitHub,
+manteniendo el historial lineal y limpio.
+
+### Correcciones de Calidad Aplicadas
+
+En respuesta a la observación del profesor (*"No lo vi"* en criterio 3.1 y 3.2):
+
+**Backend — Ruff**
+```bash
+$ python -m ruff check .
+All checks passed!
+```
+
+**Frontend — ESLint**
+```bash
+$ npm run lint
+✓ 0 errors, 0 warnings
+```
+
+**Causa raíz del fallo en Sprint 1:** `eslint.config.js` no tenía configurado 
+`eslint-plugin-react`, por lo que ESLint no reconocía componentes usados en JSX 
+como variables utilizadas. Corregido añadiendo `react/jsx-uses-vars`.
+
+**Commits de corrección:**
+- `fix(frontend): resolve all ESLint errors - remove unused imports and variables`
+- `fix(eslint): remove motion hacks and configure React plugin for JSX detection`
+- `fix(ventas): correct order total display and clean up OrdersAdminPage`
+
+### Estándares de Calidad
+
+Ver archivo `CALIDAD.md` en la raíz del repositorio para la documentación 
+completa de convenciones de nombramiento y configuración de herramientas.
+
+**Backend (Python):** `snake_case` funciones, `PascalCase` clases, 
+`UPPER_SNAKE_CASE` constantes. Enforced por Ruff con reglas N801, N802, N803.
+
+**Frontend (JavaScript/JSX):** `camelCase` funciones, `PascalCase` componentes.
+Enforced por ESLint + Prettier (100 chars, 4 espacios, single quotes).
+
+---
+
+## Commits Relevantes del Sprint 2
+
+| Commit | Descripción |
+|---|---|
+| `feat(sprint2): implement HU13, HU15, HU17, HU18, HU19, HU22` | HU implementadas por Kevin y Miguel |
+| `fix(frontend): resolve all ESLint errors` | Corrección calidad Sprint 1 |
+| `fix(eslint): configure React plugin for JSX detection` | Corrección causa raíz ESLint |
+| `fix(ventas): correct order total display and clean up OrdersAdminPage` | Fix panel admin pedidos |
