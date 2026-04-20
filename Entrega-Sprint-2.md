@@ -97,21 +97,21 @@ negocio ya cuenta con infraestructura física establecida.
 
 | HU | Descripción | Responsable | Estado |
 |---|---|---|---|
-| HU-13 | Buscar por categorías en el catálogo | Miguel | ✅ Completada |
-| HU-15 | Agregar categorías a productos | Kevin | ✅ Completada |
-| HU-17 | Ver cantidad de stock en producto | Kevin | ✅ Completada |
-| HU-18 | Incluir información del cliente en pedido a domicilio | Miguel | ✅ Completada |
-| HU-19 | Editar categorías de productos existentes | Kevin | ✅ Completada |
-| HU-22 | Eliminar categorías de productos | Kevin | ✅ Completada |
+| HU-13 | Buscar por categorías en el catálogo | Miguel | Completada |
+| HU-15 | Agregar categorías a productos | Kevin | Completada |
+| HU-17 | Ver cantidad de stock en producto | Kevin | Completada |
+| HU-18 | Incluir información del cliente en pedido a domicilio | Miguel | Completada |
+| HU-19 | Editar categorías de productos existentes | Kevin | Completada  |
+| HU-22 | Eliminar categorías de productos | Kevin | Completada |
 
 ### Implementadas por Mateo y David
 
 | HU | Descripción | Responsable | Estado |
 |---|---|---|---|
-| HU-16 | Agregar ofertas con rango de fechas y descuentos | Mateo + David | 🔄 En progreso |
-| HU-20 | Editar ofertas existentes | Mateo + David | 🔄 En progreso |
-| HU-21 | Listar ofertas activas para el cliente | Mateo + David | 🔄 En progreso |
-| HU-23 | Eliminar ofertas | Mateo + David | 🔄 En progreso |
+| HU-16 | Agregar ofertas con rango de fechas y descuentos | Mateo + David | Completada |
+| HU-20 | Editar ofertas existentes | Mateo + David | Completada |
+| HU-21 | Listar ofertas activas para el cliente | Mateo + David | Completada |
+| HU-23 | Eliminar ofertas | Mateo + David | Completada |
 
 ---
 
