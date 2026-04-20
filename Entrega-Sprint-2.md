@@ -364,24 +364,110 @@ puntaje SUS igual o superior a 68.
 
 ---
 
+---
+
 # 4. Ceremonias
 
-> *Esta sección se completa durante el Sprint 2.*
-
 ## Sprint Planning
-*Pendiente — evidencias en progreso*
 
-## Dailies
-*Pendiente — evidencias en progreso*
+La planeación del Sprint 2 se realizó con el equipo de desarrollo definiendo
+las historias de usuario a implementar y su asignación por integrante.
 
-## Sprint Review con el cliente
-*Reunión agendada con Sebastián — jueves de esta semana*
+**Participantes:** Kevin Pabón, Miguel Gómez, Mateo Lopera, David Quintero
+**Medio:** Google Meet
+
+**Acuerdos:**
+- Kevin + Miguel: HU-13, HU-15, HU-17, HU-18, HU-19, HU-22
+- Mateo + David: HU-16, HU-20, HU-21, HU-23
+- Rama de trabajo: `feature/sprint2-calidad-pedidos`
+- Estrategia: Trunk-Based Development con Squash and Merge
+
+[Adjuntar screenshot de la reunión por Google Meet]
+
+---
+
+## Sprint Review con el Cliente
+
+Se realizó una reunión de revisión con el Product Owner (Sebastián) donde
+se presentaron los avances del Sprint 2, se validaron las funcionalidades
+implementadas y se recibió retroalimentación para el Sprint 3.
+
+**Participantes:** Kevin Pabón (Scrum Master), equipo de desarrollo, Sebastián (PO)
+
+[Adjuntar screenshot de la reunión con Sebastián]
+
+---
 
 ## Retrospectiva Sprint 1
-*En la reunión con el profesor Sebastián la dió*
+
+La retrospectiva del Sprint 1 se realizó en presencia del cliente y el 
+profesor durante la sustentación formal del Sprint 1.
+
+**Qué salió bien:**
+- Funcionalidad del MVP completa (13 HU implementadas)
+- Flujo de compra con transferencia y comprobante funcionando
+- Arquitectura hexagonal bien estructurada
+
+**Qué mejorar:**
+- Las herramientas de calidad (Ruff, ESLint) no fueron visibles durante el demo
+- Las ceremonias no quedaron documentadas
+- Faltaron evidencias de ejecución de pruebas
+
+**Acciones para Sprint 2:**
+- Corregir configuración de ESLint (causa raíz identificada y resuelta)
+- Documentar ceremonias con evidencias
+- Agregar pruebas automáticas con cobertura por HU
+- Configurar CI en GitHub Actions
 
 ---
 
 # 5. Pruebas Automáticas de Software
 
-> *Esta sección se completa al final del Sprint 2.*
+## Estrategia
+
+Se implementaron pruebas automáticas usando **Django TestCase**, aprovechando
+la integración nativa con el ORM de Django y la base de datos de prueba aislada
+que se crea y destruye automáticamente en cada corrida.
+
+Cada app de Django tiene su propio archivo `tests.py` siguiendo la convención
+estándar del framework.
+
+## Tabla de cobertura por HU
+
+| HU | Funcionalidad | Archivo | Tipo | Happy Path | Flujo Alterno |
+|---|---|---|---|---|---|
+| HU-13 | Buscar por categoría | `catalogo/tests.py` | Integración | Filtra productos por `categoria=id` | Categoría inexistente → lista vacía |
+| HU-15 | Agregar categorías | `inventario/tests.py` | Integración | POST crea categoría (201) | Duplicado → 400 |
+| HU-16 | Agregar ofertas | `inventario/tests.py` | Integración | Crea producto con oferta activa | `en_oferta=True` con `descuento=0` → 400 |
+| HU-17 | Ver stock | `catalogo/tests.py` | Integración | Response expone campo `existencias` | Producto agotado excluido del catálogo |
+| HU-18 | Datos cliente pedido | `ventas/tests.py` | Integración | Crea pedido con dirección y teléfono | Sin teléfono → 400, no crea pedido |
+| HU-19 | Editar categorías | `inventario/tests.py` | Integración | PUT cambia nombre (200) | ID inexistente → 404 |
+| HU-20 | Editar ofertas | `inventario/tests.py` | Integración | PUT actualiza descuento (200) | Descuento 0 con oferta activa → 400 |
+| HU-21 | Listar ofertas | `catalogo/tests.py` | Integración | Filtra solo productos `en_oferta=true` | Productos inactivos excluidos |
+| HU-22 | Eliminar categorías | `inventario/tests.py` | Integración | DELETE → 204 | ID inexistente → 404 |
+| HU-23 | Eliminar ofertas | `inventario/tests.py` | Integración | Desactiva oferta → descuento normaliza a 0 | Producto sin oferta no se ve afectado |
+
+## Cómo correr los tests
+
+```bash
+# Correr todos los tests
+python manage.py test inventario catalogo ventas
+
+# Resultado esperado
+Ran 17 tests in 0.XXXs
+OK
+
+# Correr con reporte de cobertura
+coverage run --source='.' manage.py test inventario catalogo ventas
+coverage report
+```
+
+## CI — GitHub Actions
+
+El workflow `.github/workflows/ci.yml` corre automáticamente en cada
+Pull Request y push a `main`:
+
+- **Backend:** tests + coverage report
+- **Frontend:** ESLint
+
+Si cualquiera falla, el merge queda bloqueado automáticamente en GitHub.
