@@ -382,7 +382,8 @@ las historias de usuario a implementar y su asignación por integrante.
 - Rama de trabajo: `feature/sprint2-calidad-pedidos`
 - Estrategia: Trunk-Based Development con Squash and Merge
 
-[Adjuntar screenshot de la reunión por Google Meet]
+<img width="1600" height="820" alt="image" src="https://github.com/user-attachments/assets/ca41bf7c-4137-4912-b157-78f495cd10df" />
+
 
 ---
 
@@ -394,7 +395,8 @@ implementadas y se recibió retroalimentación para el Sprint 3.
 
 **Participantes:** Kevin Pabón (Scrum Master), equipo de desarrollo, Sebastián (PO)
 
-[Adjuntar screenshot de la reunión con Sebastián]
+<img width="1600" height="841" alt="image" src="https://github.com/user-attachments/assets/cf75c3f8-63c9-4421-8263-3254e6205eaa" />
+
 
 ---
 
