@@ -15,12 +15,28 @@ negocio ya cuenta con infraestructura física establecida.
 
 | Rubro | Descripción | Costo |
 |---|---|---|
-| Desarrollo de software | 4 desarrolladores × 4 meses (proyecto académico) | $0 |
-| Computadores | Equipos propios del equipo de desarrollo | $0 |
+| Desarrollo de software | 4 desarrolladores × 4 meses | $0 * |
+| Computadores | Equipos propios del equipo de desarrollo | $0 ** |
 | Registro de marca ante SIC | Trámite único de propiedad intelectual | $1.325.000 |
 | Diseño de piezas gráficas | Paquete inicial de identidad visual | $300.000 |
 | Pauta inicial en Instagram/Meta | Campaña de lanzamiento | $200.000 |
 | **TOTAL INVERSIÓN INICIAL** | | **$1.825.000** |
+
+> \* El equipo de desarrollo está conformado por cuatro estudiantes de 
+> Ingeniería de Sistemas de la Universidad EAFIT que realizan este proyecto 
+> como parte de su formación académica. Al tratarse de un proyecto 
+> universitario sin contrato laboral ni honorarios acordados, el costo de 
+> personal se registra como $0 en esta fase. En un contexto real de mercado, 
+> este rubro representaría el mayor costo del presupuesto: un desarrollador 
+> junior en Colombia tiene un salario promedio de $3.000.000 a $5.000.000 
+> mensuales, lo que equivaldría a un costo aproximado de $48.000.000 a 
+> $80.000.000 para el mismo período de desarrollo.
+>
+> \*\* Los equipos de cómputo utilizados son propiedad personal de cada 
+> integrante del equipo, adquiridos previamente para uso académico. No se 
+> realizó ninguna compra de hardware para este proyecto, por lo que su costo 
+> se registra como $0. En un proyecto comercial, este rubro incluiría la 
+> depreciación de equipos o el arrendamiento de estaciones de trabajo.
 
 ---
 
@@ -43,10 +59,7 @@ negocio ya cuenta con infraestructura física establecida.
 | Costo operativo mensual | $32.300 |
 | **Costo total primer año** | **$2.212.600** |
 
-> Nota: TRM de referencia: $4.200 COP/USD (abril 2026).
-> El desarrollo fue realizado como proyecto académico, por lo que el costo 
-> de personal es $0 en esta fase. En una operación real, este rubro sería 
-> el más significativo del presupuesto.
+> Nota: TRM de referencia $4.200 COP/USD (abril 2026).
 
 ---
 
