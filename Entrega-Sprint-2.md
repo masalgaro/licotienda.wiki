@@ -29,7 +29,7 @@ negocio ya cuenta con infraestructura física establecida.
 > personal se registra como $0 en esta fase. En un contexto real de mercado, 
 > este rubro representaría el mayor costo del presupuesto: desarrolladores tienen un costo aproximado  
 > de $3.000.000 a $5.000.000 
-> mensuales, lo que equivaldría a un costo aproximado de $ para el mismo período de desarrollo.
+> 
 >
 > \*\* Los equipos de cómputo utilizados son propiedad personal de cada 
 > integrante del equipo, adquiridos previamente para uso académico. No se 
