@@ -28,10 +28,10 @@ negocio ya cuenta con infraestructura física establecida.
 
 | Rubro | Descripción | Costo mensual |
 |---|---|---|
-| Hosting — DigitalOcean | Servidor backend + base de datos | $25.000 |
-| Almacenamiento de imágenes | Media files (productos y comprobantes) | $15.000 |
-| Dominio .com | Prorrateado mensual (año = $55.000) | $4.600 |
-| **TOTAL MENSUAL** | | **$44.600** |
+| Hosting — DigitalOcean Basic Droplet | Servidor backend ($4 USD/mes) | $16.800 |
+| Almacenamiento — DigitalOcean Spaces | Media files: imágenes y comprobantes | $10.500 |
+| Dominio .com | Prorrateado mensual ($59.990/año) | $5.000 |
+| **TOTAL MENSUAL** | | **$32.300** |
 
 ---
 
@@ -39,9 +39,14 @@ negocio ya cuenta con infraestructura física establecida.
 
 | Concepto | Valor |
 |---|---|
-| Inversión inicial | $1.825.000 |
-| Costo operativo mensual | $44.600 |
-| **Costo total primer año** | **$2.360.200** |
+| Inversión inicial (única) | $1.825.000 |
+| Costo operativo mensual | $32.300 |
+| **Costo total primer año** | **$2.212.600** |
+
+> Nota: TRM de referencia: $4.200 COP/USD (abril 2026).
+> El desarrollo fue realizado como proyecto académico, por lo que el costo 
+> de personal es $0 en esta fase. En una operación real, este rubro sería 
+> el más significativo del presupuesto.
 
 ---
 
