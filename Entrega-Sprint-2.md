@@ -10,28 +10,38 @@
 
 Costos estimados para llevar el producto al mercado, considerando que el 
 negocio ya cuenta con infraestructura física establecida.
-### Presupuesto Pre-Operación
 
-| Rubro | Unidad | Costo Unitario | Cantidad | Subtotal |
-|---|---|---|---|---|
-| **PERSONAL** | | | | |
-| Desarrollo de software (4 desarrolladores × 4 meses) | Mes/persona | $0 | 16 | $0 |
-| **EQUIPOS** | | | | |
-| Computadores (propios del equipo) | Unidad | $0 | 4 | $0 |
-| **LICENCIAS Y ACTIVOS DIGITALES** | | | | |
-| Dominio .com (1 año) | Año | $55.000 | 1 | $55.000 |
-| Hosting — DigitalOcean Droplet básico | Mes | $25.000 | 4 | $100.000 |
-| Almacenamiento de imágenes (media files) | Mes | $15.000 | 4 | $60.000 |
-| **REGISTRO DE PROPIEDAD INTELECTUAL** | | | | |
-| Registro de marca ante SIC | Trámite | $1.325.000 | 1 | $1.325.000 |
-| **PUBLICIDAD** | | | | |
-| Pauta inicial en Instagram/Meta | Campaña | $200.000 | 1 | $200.000 |
-| Diseño de piezas gráficas | Paquete | $300.000 | 1 | $300.000 |
-| **TOTAL** | | | | **$2.040.000** |
+#### Costos de Inversión Inicial (únicos, no recurrentes)
 
-> Nota: El desarrollo fue realizado por estudiantes universitarios como 
-> proyecto académico, por lo que el costo de personal es $0 en esta fase.
-> En una operación real, este rubro sería el más significativo.
+| Rubro | Descripción | Costo |
+|---|---|---|
+| Desarrollo de software | 4 desarrolladores × 4 meses (proyecto académico) | $0 |
+| Computadores | Equipos propios del equipo de desarrollo | $0 |
+| Registro de marca ante SIC | Trámite único de propiedad intelectual | $1.325.000 |
+| Diseño de piezas gráficas | Paquete inicial de identidad visual | $300.000 |
+| Pauta inicial en Instagram/Meta | Campaña de lanzamiento | $200.000 |
+| **TOTAL INVERSIÓN INICIAL** | | **$1.825.000** |
+
+---
+
+#### Costos Recurrentes (mensuales)
+
+| Rubro | Descripción | Costo mensual |
+|---|---|---|
+| Hosting — DigitalOcean | Servidor backend + base de datos | $25.000 |
+| Almacenamiento de imágenes | Media files (productos y comprobantes) | $15.000 |
+| Dominio .com | Prorrateado mensual (año = $55.000) | $4.600 |
+| **TOTAL MENSUAL** | | **$44.600** |
+
+---
+
+#### Resumen General
+
+| Concepto | Valor |
+|---|---|
+| Inversión inicial | $1.825.000 |
+| Costo operativo mensual | $44.600 |
+| **Costo total primer año** | **$2.360.200** |
 
 ---
 
