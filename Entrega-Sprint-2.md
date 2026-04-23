@@ -454,27 +454,110 @@ profesor durante la sustentación formal del Sprint 1.
 
 ## Estrategia
 
-Se implementaron pruebas automáticas usando **Django TestCase**, aprovechando
-la integración nativa con el ORM de Django y la base de datos de prueba aislada
-que se crea y destruye automáticamente en cada corrida.
+Se implementó una suite de pruebas automáticas con dos niveles complementarios: **pruebas unitarias** que validan lógica de negocio aislada en los serializers, y **pruebas de integración** que verifican el comportamiento completo de los endpoints REST contra una base de datos de prueba.
 
-Cada app de Django tiene su propio archivo `tests.py` siguiendo la convención
-estándar del framework.
+Ambos tipos usan **Django `TestCase`**, que crea y destruye automáticamente una base de datos SQLite aislada por corrida. Cada app de Django tiene su propio archivo `tests.py` siguiendo la convención estándar del framework.
+inventario/tests.py   → HU-15, HU-16, HU-19, HU-20, HU-21, HU-22, HU-23
+catalogo/tests.py     → HU-13, HU-17, HU-21
+ventas/tests.py       → HU-18
 
-## Tabla de cobertura por HU
+## Distinción entre tipos de prueba
 
-| HU | Funcionalidad | Archivo | Tipo | Happy Path | Flujo Alterno |
-|---|---|---|---|---|---|
-| HU-13 | Buscar por categoría | `catalogo/tests.py` | Integración | Filtra productos por `categoria=id` | Categoría inexistente → lista vacía |
-| HU-15 | Agregar categorías | `inventario/tests.py` | Integración | POST crea categoría (201) | Duplicado → 400 |
-| HU-16 | Agregar ofertas | `inventario/tests.py` | Integración | Crea producto con oferta activa | `en_oferta=True` con `descuento=0` → 400 |
-| HU-17 | Ver stock | `catalogo/tests.py` | Integración | Response expone campo `existencias` | Producto agotado excluido del catálogo |
-| HU-18 | Datos cliente pedido | `ventas/tests.py` | Integración | Crea pedido con dirección y teléfono | Sin teléfono → 400, no crea pedido |
-| HU-19 | Editar categorías | `inventario/tests.py` | Integración | PUT cambia nombre (200) | ID inexistente → 404 |
-| HU-20 | Editar ofertas | `inventario/tests.py` | Integración | PUT actualiza descuento (200) | Descuento 0 con oferta activa → 400 |
-| HU-21 | Listar ofertas | `catalogo/tests.py` | Integración | Filtra solo productos `en_oferta=true` | Productos inactivos excluidos |
-| HU-22 | Eliminar categorías | `inventario/tests.py` | Integración | DELETE → 204 | ID inexistente → 404 |
-| HU-23 | Eliminar ofertas | `inventario/tests.py` | Integración | Desactiva oferta → descuento normaliza a 0 | Producto sin oferta no se ve afectado |
+| Tipo | Qué valida | Usa BD | Usa HTTP (`self.client`) |
+|---|---|---|---|
+| **Unitaria** | Una función o método aislado del serializer | ❌ | ❌ |
+| **Integración** | La cadena completa: URL → View → Serializer → ORM → BD | ✅ | ✅ |
+
+Las pruebas unitarias instancian el serializer directamente con datos crudos y verifican que la validación sea correcta, sin levantar ninguna petición HTTP ni tocar la base de datos. Las pruebas de integración usan `self.client` para simular peticiones reales contra los endpoints.
+
+## Pruebas unitarias — Validaciones de serializers
+
+Estas pruebas cubren las reglas de negocio que viven en `ProductoInventarioSerializer` y `CategoriaInventarioSerializer`, completamente aisladas:
+
+| Validación | Serializer | Método |
+|---|---|---|
+| Precio negativo es inválido | `ProductoInventarioSerializer` | `validate_precio` |
+| Stock negativo es inválido | `ProductoInventarioSerializer` | `validate_existencias` |
+| Descuento fuera del rango 0–100 es inválido | `ProductoInventarioSerializer` | `validate_descuento_porcentaje` |
+| Oferta activa con descuento 0 es inválida | `ProductoInventarioSerializer` | `validate` |
+| Desactivar oferta normaliza descuento a 0 | `ProductoInventarioSerializer` | `validate` |
+| Categoría duplicada (exacta) es rechazada | `CategoriaInventarioSerializer` | `validate_nombre` |
+| Ortografía inválida por letras repetidas es rechazada | `CategoriaInventarioSerializer` | `validate_nombre` |
+
+Ejemplo representativo:
+
+```python
+# Sin self.client, sin base de datos — solo lógica del serializer
+class ProductoSerializerValidacionUnitariaTests(TestCase):
+    def test_oferta_activa_requiere_descuento_mayor_a_cero(self):
+        serializer = ProductoInventarioSerializer(data={
+            "en_oferta": True,
+            "descuento_porcentaje": 0,
+        })
+        self.assertFalse(serializer.is_valid())
+        self.assertIn("descuento_porcentaje", serializer.errors)
+```
+
+## Pruebas de integración — Endpoints REST por Historia de Usuario
+
+| HU | Funcionalidad | Archivo | Happy Path | Flujo Alterno |
+|---|---|---|---|---|
+| HU-13 | Buscar por categoría | `catalogo/tests.py` | Filtra productos por `categoria=id` | Categoría inexistente → lista vacía (200) |
+| HU-15 | Agregar categorías | `inventario/tests.py` | POST crea categoría → 201 | Duplicado → 400 |
+| HU-16 | Agregar ofertas | `inventario/tests.py` | Crea producto con oferta activa | `en_oferta=True` con `descuento=0` → 400 |
+| HU-17 | Ver stock | `catalogo/tests.py` | Response expone campo `existencias` | Producto agotado excluido del catálogo |
+| HU-18 | Datos cliente pedido | `ventas/tests.py` | Crea pedido con dirección, nombre y teléfono | Sin teléfono → 400, ningún registro creado |
+| HU-19 | Editar categorías | `inventario/tests.py` | PUT cambia nombre → 200 | ID inexistente → 404 |
+| HU-20 | Editar ofertas | `inventario/tests.py` | PUT actualiza descuento → 200 | Descuento 0 con oferta activa → 400 |
+| HU-21 | Listar ofertas | `catalogo/tests.py` e `inventario/tests.py` | Filtra solo productos `en_oferta=true` | Productos inactivos excluidos |
+| HU-22 | Eliminar categorías | `inventario/tests.py` | DELETE → 204 | ID inexistente → 404 |
+| HU-23 | Desactivar ofertas | `inventario/tests.py` | Desactiva oferta → descuento normaliza a 0 | Producto sin oferta no se ve afectado |
+
+## Pruebas de frontend — Componentes React
+
+Las pruebas de frontend usan **Vitest + React Testing Library** y cubren el componente `OrdersAdminPage`. Son pruebas unitarias de componente: renderizan el árbol React con datos mock y verifican comportamiento de UI sin servidor ni backend real.
+
+| Área | Qué verifica |
+|---|---|
+| Visualización de totales | Muestra `final_total` con formato colombiano (ej: $56.000), no `costo_envio` |
+| Modal de rechazo | Abre correctamente al hacer clic en "Rechazar" |
+| Formulario condicional | El textarea de motivo aparece solo para pedidos en estado `PAGO_SUBIDO` |
+| Flujo de rechazo completo | Motivo → clic → llamada a API con payload correcto |
+| Filtros por estado | Clic en filtro `PAGO_SUBIDO` muestra solo esos pedidos |
+| Botones condicionales | Aprobar/Rechazar aparecen únicamente para `PAGO_SUBIDO` |
+
+```bash
+npm test              # Correr todas las pruebas de frontend
+npm test -- --watch   # Modo watch
+npm run test:ui       # Corredor visual
+```
+
+## Cómo correr las pruebas de backend
+
+```bash
+# Todas las apps
+python manage.py test inventario catalogo ventas
+
+# Una app específica
+python manage.py test inventario
+
+# Una clase específica
+python manage.py test inventario.tests.InventarioCrearCategoriaTests
+```
+
+**Resultado esperado:**
+Ran 17 tests in 0.108s
+OK
+
+## Por qué Django TestCase
+
+| Criterio | Decisión |
+|---|---|
+| Integración con ORM | Envuelve cada test en una transacción y usa BD de prueba aislada |
+| Sin dependencias externas | No requiere pytest ni factory_boy; funciona con `pip install -r requirements.txt` |
+| Base de datos limpia | Cada test parte de estado vacío; sin contaminación entre pruebas |
+| Cliente HTTP integrado | `self.client` simula peticiones reales sin levantar servidor |
+| Velocidad | 17 tests en ~0.1 segundos en SQLite de memoria |
 
 ## Cómo correr los tests
 
