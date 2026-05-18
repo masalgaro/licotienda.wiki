@@ -399,7 +399,8 @@ Cliente (browser)
 | Mateo | — | Arrancar HU-24 backend granizado | Sin impedimentos |
 | David | — | Arrancar HU-24 frontend granizado | Sin impedimentos |
 
-*[Evidencia: captura del mensaje en el grupo de WhatsApp del equipo]*
+<img width="1348" height="496" alt="image" src="https://github.com/user-attachments/assets/5d185de6-5980-4137-93bf-f606e0eb30dd" />
+
 
 #### Weekly — 12 de mayo de 2026
 
@@ -408,9 +409,11 @@ Cliente (browser)
 | Kevin | HU-26 completada, revisión y merge HU-24 frontend y backend, fix integración granizados, ajustes ESLint | HU-25 Twilio, revisión HU-14 Miguel, wiki Sprint 3 | Sin impedimentos |
 | Miguel | HU-14 domicilio en progreso | Terminar HU-14 y hacer PR | Sin impedimentos |
 | David | HU-24 frontend granizados completada | Feature legal edad y datos | Sin impedimentos |
-| Mateo | HU-24 backend completada | — | Mateo no continúa en el proyecto |
+| Mateo | HU-24 backend completada | 
+<img width="1315" height="583" alt="image" src="https://github.com/user-attachments/assets/93a4027d-ff14-4c96-aee1-66c28aaa90ee" />
 
-*[Evidencia: captura del mensaje en el grupo de WhatsApp del equipo]*
+
+**
 
 ### 6.3 Sprint Review con el Cliente
 
