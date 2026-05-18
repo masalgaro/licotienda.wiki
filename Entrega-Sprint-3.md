@@ -122,6 +122,7 @@ El Caso de Negocio fue desarrollado progresivamente durante los tres sprints del
 
 ### 2.4 Casos de Prueba Sprint 3
 
+EVIDENCIAS: https://github.com/masalgaro/licotienda/tree/main/evidencias/sprint3/CASOS%20DE%20PRUEBA
 #### HU-24 — Armar Granizado
 
 | CP | Descripción | Tipo | Resultado |
@@ -424,6 +425,10 @@ Cliente (browser)
 | C-02 | ESLint: setState en useEffect en InventoryAdminPage | Corregido con useCallback, eslint-disable justificado |
 | C-03 | Números de teléfono hardcodeados en múltiples archivos | Centralizados en frontend/src/config.js |
 | C-04 | Retroalimentación oficial Sprint 2 | Nota sobresaliente, sin correcciones críticas requeridas |
+
+## CARPETA DE EVIDENCIAS 
+- BACKLOG :https://github.com/masalgaro/licotienda/tree/main/evidencias/sprint3/MANUAL%20DE%20USUARIOS
+- CEREMONIAS: https://github.com/masalgaro/licotienda/tree/main/evidencias/sprint3/CEREMONIAS
 
 ---
 
