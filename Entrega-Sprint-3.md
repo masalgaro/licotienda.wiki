@@ -412,44 +412,6 @@ Cliente (browser)
 | Mateo | HU-24 backend completada | 
 <img width="1315" height="583" alt="image" src="https://github.com/user-attachments/assets/93a4027d-ff14-4c96-aee1-66c28aaa90ee" />
 
-
-**
-
-### 6.3 Sprint Review con el Cliente
-
-**Fecha:** 19 de mayo de 2026 (presentación en clase con Sebastián presente)  
-**Cliente:** Sebastián (propietario La Lico)  
-**Formato:** Presencial — clase EAFIT
-
-**Funcionalidades demostradas:**
-- HU-14: Pedido a domicilio con toggle, formulario y seguimiento de estado
-- HU-24: Constructor de granizado con ingredientes reales del negocio
-- HU-25: Notificaciones WhatsApp en vivo al cliente y al admin
-- HU-26: Surtir inventario masivo en una sola operación
-- Panel admin separado con login JWT
-- Verificación de edad y consentimiento de datos
-
-*[Evidencia: foto de la sesión con Sebastián]*
-
-### 6.4 Retrospectiva
-
-**¿Qué salió bien?**
-- Las 4 HUs comprometidas se entregaron completas y funcionando
-- Las pruebas de usabilidad dieron resultados excelentes — score SUS promedio 96.9
-- El CI/CD con GitHub Actions bloqueó automáticamente credenciales expuestas accidentalmente, protegiendo el repositorio
-- La integración de Twilio WhatsApp quedó funcionando con evidencia de mensajes reales
-
-**¿Qué se puede mejorar?**
-- Coordinación con el Product Owner debe bloquearse con más anticipación — la reunión de Sprint Review casi no se logra por falta de agenda previa
-- La distribución de carga no fue equitativa — Kevin asumió rol de SM, TL y desarrollador simultáneamente
-- Mateo abandonó el proyecto sin aviso formal, afectando la planeación del equipo
-
-**¿Qué acciones concretas tomamos?**
-- Para futuros proyectos: agendar ceremonias con Sebastián desde el Sprint Planning, no al final
-- Documentar ausencias y cambios en el equipo en el backlog desde que ocurren
-
----
-
 ## Correcciones Sprint 2 Incorporadas
 
 | ID | Problema | Corrección aplicada |
