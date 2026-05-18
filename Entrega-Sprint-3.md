@@ -273,9 +273,12 @@ Las cuatro hipótesis del flujo cliente se cumplieron con los tres participantes
 
 ### 4.2 Videos del Manual
 
-> 🎥 **Video Cliente:** [Insertar link — flujo completo de compra, granizado, domicilio y notificaciones]
+> 🎥 **Video Cliente:** [https://drive.google.com/file/d/1IQRycFVkMBv9M9JUl4BYo-vK9Ey63vYi/view?usp=sharing — flujo completo de compra, granizado, domicilio y notificaciones]
+
 >
-> 🎥 **Video Administrador:** [Insertar link — login, pedidos, inventario, granizados, categorías]
+> 🎥 **Video Administrador:** [https://drive.google.com/file/d/14t455SENESYIWBrPlAxenrtFkrL39B2C/view?usp=sharingk — login, pedidos, inventario, granizados, categorías]
+
+
 
 ### 4.3 Manual del Cliente
 
