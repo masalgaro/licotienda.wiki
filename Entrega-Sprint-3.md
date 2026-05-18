@@ -386,7 +386,8 @@ Cliente (browser)
 | HU-25 Notificaciones WhatsApp | Kevin |
 | HU-26 Surtir Inventario | Kevin |
 
-*[Evidencia: captura del backlog en GitHub Projects al inicio del sprint]*
+<img width="1919" height="1079" alt="image" src="https://github.com/user-attachments/assets/c20f9a62-e741-4f73-9f9f-ea885e31104e" />
+
 
 ### 6.2 Weeklys
 
