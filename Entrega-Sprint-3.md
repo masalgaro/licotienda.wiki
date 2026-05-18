@@ -263,7 +263,7 @@ Las cuatro hipótesis del flujo cliente se cumplieron con los tres participantes
 ---
 
 ## 4. Manual de Usuario
-
+https://github.com/masalgaro/licotienda/tree/main/evidencias/sprint3/MANUAL%20DE%20USUARIOS
 ### 4.1 Usuarios del Sistema
 
 | Tipo | Acceso | Descripción |
