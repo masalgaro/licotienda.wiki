@@ -167,7 +167,7 @@ EVIDENCIAS: https://github.com/masalgaro/licotienda/tree/main/evidencias/sprint3
 ---
 
 ## 3. Resultados Pruebas de Usabilidad
-
+EVIDENCIAS :https://github.com/masalgaro/licotienda/tree/main/evidencias/sprint3/PRUEBAS%20DE%20USABILIDAD
 ### 3.1 Información General
 
 | Campo | Valor |
