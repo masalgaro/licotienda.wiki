@@ -356,7 +356,8 @@ Panel dedicado para activar/desactivar ingredientes según disponibilidad, edita
 
 ### 5.1 URL de la Aplicación
 
-> 🔗 **[URL pública — pendiente — Miguel completa esta sección]**
+http://34.195.125.215/
+> [!NOTE] La URL es solo de prueba temporalmente, se busca en un futuro conseguir un dominio real para la aplicación cuando se tenga el visto bueno del PO.
 
 ### 5.2 Arquitectura de Despliegue
 
@@ -364,20 +365,20 @@ Panel dedicado para activar/desactivar ingredientes según disponibilidad, edita
 Cliente (browser)
         │
         ▼
-   AWS EC2 t2.micro
-   ┌─────────────────────┐
-   │  Nginx (puerto 80)  │
-   │         │           │
-   │  ┌──────┴──────┐    │
-   │  │             │    │
-   │  ▼             ▼    │
-   │ React        Django │
+   AWS EC2 t3.micro
+   ┌──────────────────────┐
+   │  Nginx (puerto 80)   │
+   │         │            │
+   │  ┌──────┴──────┐     │
+   │  │             │     │
+   │  ▼             ▼     │
+   │ React        Django  │
    │ (build      (Gunicorn│
-   │ estático)    :8000) │
-   │         │           │
-   │         ▼           │
-   │     SQLite DB       │
-   └─────────────────────┘
+   │ estático)    :8000)  │
+   │         │            │
+   │         ▼            │
+   │     SQLite DB        │
+   └──────────────────────┘
 ```
 
 ### 5.3 Proceso de Despliegue
@@ -394,6 +395,9 @@ Cliente (browser)
 | `TWILIO_ACCOUNT_SID` | Credencial Twilio (no expuesta) |
 | `TWILIO_AUTH_TOKEN` | Credencial Twilio (no expuesta) |
 | `TWILIO_WHATSAPP_FROM` | Número Twilio sandbox |
+| `DOCKERHUB_USER` | Usuario de DockerHub para el despliegue |
+| `DOCKERHUB_TOKEN` | Token de acceso a DockerHub |
+| `VITE_API_URL` | Comunicación entre Frontend y Backend sin exponer IPs |
 
 ---
 
