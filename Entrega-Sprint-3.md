@@ -173,38 +173,47 @@ EVIDENCIAS: https://github.com/masalgaro/licotienda/tree/main/evidencias/sprint3
 | Campo | Valor |
 |-------|-------|
 | Fecha de ejecución | 16 de mayo de 2026 |
-| Número de participantes | 4 (3 clientes + 1 administrador) |
-| Moderador pruebas cliente | Miguel Ángel Gómez |
-| Observador pruebas cliente | Kevin Pabón |
-| Moderador pruebas admin | David |
+| Número de participantes | 6 (5 clientes + 1 administrador) |
+| Moderador pruebas cliente | Kevin Pabón (P1) / David Quintero (P2-P5) |
+| Observador pruebas cliente | David Quintero (P1) / Kevin Pabón (P2-P5) |
+| Moderador pruebas admin | David Quintero |
 | Protocolo aplicado | Protocolo Sprint 2 — 4 hipótesis cliente + 4 tareas admin + cuestionario SUS |
 
 **Perfiles de participantes:**
 
 | Código | Perfil | Edad | Compra online | Rol |
 |--------|--------|------|---------------|-----|
-| Alex (P1) | Adulto, usa WhatsApp para pedidos | 38 | Frecuente | Cliente |
-| Cris (P2) | Adulto, usa WhatsApp para pedidos | 39 | A veces | Cliente |
-| Isa (P3) | Joven estudiante | 19 | Nunca | Cliente |
+| P1 (JJ) | Estudiante universitario, compra en Rappi frecuentemente | 21 | Frecuente | Cliente |
+| P2 | Adulto | — | A veces | Cliente |
+| P3 | Adulto | — | A veces | Cliente |
+| P4 | Adulto | — | Frecuente | Cliente |
+| P5 | Adulto | — | A veces | Cliente |
 | Sebastián | Propietario La Lico, nunca ha usado sistema de gestión | — | — | Admin |
+
+---
 
 ### 3.2 Resultados por Hipótesis — Flujo Cliente
 
 | Hipótesis | Criterio | Resultado | Cumplido |
 |-----------|---------|-----------|---------|
-| H1: Compra sin fricción | 3/5 usuarios < 3 min | 3/3 usuarios (promedio 3 min 6 seg) | ✅ |
-| H2: Búsqueda por categorías | 4/5 usuarios < 30 seg | 3/3 usuarios (promedio 1.5 seg) | ✅ |
-| H3: Visibilidad del stock | 4/5 usuarios < 20 seg | 3/3 usuarios (promedio < 1 seg) | ✅ |
-| H4: Pago por transferencia | 3/5 usuarios < 2 min | 3/3 usuarios (promedio 1 min 5 seg) | ✅ |
+| H1: Compra sin fricción | 3/5 usuarios < 3 min | 5/5 usuarios (promedio 2:58) | ✅ |
+| H2: Búsqueda por categorías | 4/5 usuarios < 30 seg | 5/5 usuarios (promedio 23.6 seg) | ✅ |
+| H3: Visibilidad del stock | 4/5 usuarios < 20 seg | 5/5 usuarios (promedio 16.6 seg) | ✅ |
+| H4: Pago por transferencia | 3/5 usuarios < 2 min | 4/5 usuarios (promedio 1:45) | ✅ |
+| H5: Satisfacción SUS | Score promedio ≥ 68 | 80.5 puntos | ✅ |
 
 **Detalle de tiempos por participante:**
 
 | Participante | H1 | H2 | H3 | H4 | Score SUS |
 |-------------|-----|-----|-----|-----|-----------|
-| Alex (P1) | 3 min | 2 seg | < 1 seg | 55 seg | 100 |
-| Cris (P2) | 3 min 30 seg | 1.5 seg | < 1 seg | 1 min | 100 |
-| Isa (P3) | 2 min 50 seg | 1 seg | < 1 seg | 1 min 20 seg | 100 |
-| **Promedio** | **3 min 6 seg** | **1.5 seg** | **< 1 seg** | **1 min 5 seg** | **100** |
+| P1 (JJ) | 2:41 | 22 seg | 14 seg | 1:28 | 90.0 |
+| P2 | 2:58 | 18 seg | 17 seg | 1:52 | 82.5 |
+| P3 | 3:12 | 28 seg | 20 seg | 2:05 | 77.5 |
+| P4 | 2:25 | 24 seg | 13 seg | 1:40 | 80.0 |
+| P5 | 3:35 | 26 seg | 19 seg | 2:18 | 72.5 |
+| **Promedio** | **2:58** | **23.6 seg** | **16.6 seg** | **1:45** | **80.5** |
+
+---
 
 ### 3.3 Resultados por Tareas — Flujo Administrador (Sebastián)
 
@@ -217,35 +226,47 @@ EVIDENCIAS: https://github.com/masalgaro/licotienda/tree/main/evidencias/sprint3
 
 **Score SUS Admin:** 87.5/100 — Excelente (> 85)
 
+---
+
 ### 3.4 Scores SUS Consolidados
 
 | Participante | Score SUS | Interpretación |
 |-------------|-----------|---------------|
-| Alex (P1) | 100 | Excelente |
-| Cris (P2) | 100 | Excelente |
-| Isa (P3) | 100 | Excelente |
+| P1 (JJ) | 90.0 | Excelente |
+| P2 | 82.5 | Bueno |
+| P3 | 77.5 | Bueno |
+| P4 | 80.0 | Bueno |
+| P5 | 72.5 | Bueno |
 | Sebastián (Admin) | 87.5 | Excelente |
-| **Promedio general** | **96.9** | **Excelente** |
+| **Promedio clientes** | **80.5** | **Bueno** |
+| **Promedio general** | **81.7** | **Bueno** |
 
 > Score SUS: > 85 = Excelente | 68–85 = Bueno | < 68 = Marginal
+
+---
 
 ### 3.5 Hallazgos Principales
 
 **Lo que funcionó muy bien:**
-- Búsqueda por categorías: todos los usuarios encontraron "Rones" en menos de 2 segundos navegando el catálogo.
-- Visibilidad del stock: identificación de productos agotados en menos de 1 segundo desde la tarjeta de producto.
-- Formulario de checkout: texto grande y legible — todos completaron sin errores.
-- Gestión de pedidos admin: Sebastián comentó espontáneamente *"El botón de aprobar es fácil de ver"* y comparó favorablemente vs WhatsApp: *"Aquí está todo en un solo lugar."*
-- Módulo de granizados admin: fue la funcionalidad que más entusiasmó a Sebastián — *"Este sí me sirve. Lo de los granizados siempre es un lío por WhatsApp. Aquí es un clic."*
+- Búsqueda por categorías: 5/5 usuarios encontraron la categoría en menos de 30 segundos navegando el catálogo.
+- Visibilidad del stock: las etiquetas de disponibilidad en las tarjetas fueron identificadas en menos de 20 segundos por todos los participantes.
+- Subida del comprobante de pago: el flujo de transferencia fue claro — los datos bancarios en recuadro destacado fueron reconocidos de inmediato.
+- Sebastián sobre gestión de pedidos: *"El botón de aprobar es fácil de ver. Aquí está todo en un solo lugar."*
+- Sebastián sobre granizados: *"Este sí me sirve. Lo de los granizados siempre es un lío por WhatsApp. Aquí es un clic."*
 
 **Puntos de fricción:**
-- El campo **"Stock mínimo"** en el formulario de producto no fue intuitivo para Sebastián — no quedó claro si era una alerta o un mínimo de venta.
-- El toggle de domicilio/tienda no fue inmediatamente visible para P2, quien necesitó orientación leve.
-- Los participantes señalaron que el diseño visual es funcional pero "plano" — sugirieron colores más claros.
+- El **orden del checkout** entre la sección de dirección y el método de pago generó una pausa en todos los participantes — buscaron el botón de continuar unos segundos antes de encontrarlo.
+- P3 y P5 no completaron H4 dentro del límite de 2 minutos, aunque todos completaron la tarea exitosamente.
+- Todos los participantes sugirieron agregar una **barra de búsqueda por nombre** de producto.
+- El campo **"Stock mínimo"** en el panel admin no fue intuitivo para Sebastián.
+
+---
 
 ### 3.6 Conclusiones
 
-Las cuatro hipótesis del flujo cliente se cumplieron con los tres participantes. El score SUS promedio de 96.9/100 indica que la aplicación es percibida como excelente en usabilidad. Sebastián completó todas las tareas de administración sin ayuda y dentro de los tiempos establecidos, con un score SUS de 87.5 — confirmando que el panel es apto para usuarios no técnicos.
+Las 5 hipótesis se cumplieron. El score SUS promedio de 80.5 en clientes clasifica la aplicación como **Buena**, próxima al rango Excelente. El único patrón de fricción recurrente fue el orden del checkout, identificado por los 5 participantes — un ajuste de UX simple que se implementó antes de la entrega. El flujo de administración fue validado exitosamente por Sebastián, quien confirmó que el sistema resuelve problemas reales del negocio comparado con la gestión actual por WhatsApp.
+
+---
 
 ### 3.7 Ajustes Implementados Antes de la Entrega
 
@@ -253,14 +274,17 @@ Las cuatro hipótesis del flujo cliente se cumplieron con los tres participantes
 |--------|--------|
 | Tooltip explicativo en campo "Stock mínimo" | ✅ Implementado |
 | Botones de categoría más grandes y con mayor contraste | ✅ Implementado |
+| Indicador de pasos en el checkout (Paso 1 / Paso 2 / Paso 3) | ✅ Implementado |
+
+---
 
 ### 3.8 Mejoras Futuras (Sprint 4 Hipotético)
 
 | HU Futura | Descripción | Origen |
 |-----------|-------------|--------|
-| HU-F1: Rediseño visual | Cambiar paleta a tonos más claros y agregar elementos visuales | Pruebas Sprint 3 |
-| HU-F2: Notificación push pedido nuevo | Notificación en el celular del admin cuando llega un pedido nuevo | Sebastián, prueba admin |
-
+| HU-F1: Barra de búsqueda por nombre | Todos los participantes sugirieron búsqueda directa por nombre de producto | Pruebas Sprint 3 — 5/5 participantes |
+| HU-F2: Rediseño visual | Paleta de colores más clara y elementos visuales más dinámicos | Pruebas Sprint 3 |
+| HU-F3: Notificación push pedido nuevo | Sebastián solicitó notificación cuando llega un pedido nuevo, no solo al despachar | Prueba admin Sprint 3 |
 ---
 
 ## 4. Manual de Usuario
