@@ -514,7 +514,6 @@ sudo systemctl enable lalico.service
 - CEREMONIAS: https://github.com/masalgaro/licotienda/tree/main/evidencias/sprint3/CEREMONIAS
 
 ## Video de Evidencia — Aplicación en Producción
-## Video de Evidencia — Aplicación en Producción
 
 > 🎥 **Demostración en vivo de la aplicación desplegada en AWS:**
 > [https://youtu.be/yxsrSWQdRtg]
