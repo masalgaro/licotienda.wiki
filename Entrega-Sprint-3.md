@@ -517,7 +517,7 @@ sudo systemctl enable lalico.service
 ## Video de Evidencia — Aplicación en Producción
 
 > 🎥 **Demostración en vivo de la aplicación desplegada en AWS:**
-> [Insertar link de YouTube aquí]
+> [https://youtu.be/yxsrSWQdRtg]
 >
 > Este video fue grabado y publicado en la wiki como evidencia del estado final del producto, dado que a la fecha no hemos recibido respuesta para coordinar la reunión de corrección de la presentación. La aplicación se encuentra completamente funcional y desplegada en producción en `http://35.168.205.162/` — el video muestra el flujo completo: catálogo, granizado, pedido a domicilio, panel administrativo y notificaciones WhatsApp en tiempo real.
 >
