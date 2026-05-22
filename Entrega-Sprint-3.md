@@ -510,9 +510,18 @@ sudo systemctl enable lalico.service
 | C-04 | Retroalimentación oficial Sprint 2 | Nota sobresaliente, sin correcciones críticas requeridas |
 
 ## CARPETA DE EVIDENCIAS 
-- BACKLOG :
+- BACKLOG : https://github.com/masalgaro/licotienda/tree/main/evidencias/sprint3/BACKLOG
 - CEREMONIAS: https://github.com/masalgaro/licotienda/tree/main/evidencias/sprint3/CEREMONIAS
 
+## Video de Evidencia — Aplicación en Producción
+## Video de Evidencia — Aplicación en Producción
+
+> 🎥 **Demostración en vivo de la aplicación desplegada en AWS:**
+> [Insertar link de YouTube aquí]
+>
+> Este video fue grabado y publicado en la wiki como evidencia del estado final del producto, dado que a la fecha no hemos recibido respuesta para coordinar la reunión de corrección de la presentación. La aplicación se encuentra completamente funcional y desplegada en producción en `http://35.168.205.162/` — el video muestra el flujo completo: catálogo, granizado, pedido a domicilio, panel administrativo y notificaciones WhatsApp en tiempo real.
+>
+> **Fecha de grabación:** 22 de mayo de 2026
 ---
 
-*Última actualización: 18 de mayo de 2026 — La Lico, EAFIT*
+*Última actualización: 22 de mayo de 2026 — La Lico, EAFIT*
