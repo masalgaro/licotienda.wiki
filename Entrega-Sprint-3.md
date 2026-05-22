@@ -274,7 +274,7 @@ Las 5 hipótesis se cumplieron. El score SUS promedio de 80.5 en clientes clasif
 |--------|--------|
 | Tooltip explicativo en campo "Stock mínimo" | ✅ Implementado |
 | Botones de categoría más grandes y con mayor contraste | ✅ Implementado |
-| Indicador de pasos en el checkout (Paso 1 / Paso 2 / Paso 3) | ✅ Implementado |
+| Indicador de pasos en el checkout (Paso 1 / Paso 2 / Paso 3) | ⏳ Planteado como HU futura |
 
 ---
 
@@ -510,7 +510,7 @@ sudo systemctl enable lalico.service
 | C-04 | Retroalimentación oficial Sprint 2 | Nota sobresaliente, sin correcciones críticas requeridas |
 
 ## CARPETA DE EVIDENCIAS 
-- BACKLOG :https://github.com/masalgaro/licotienda/tree/main/evidencias/sprint3/MANUAL%20DE%20USUARIOS
+- BACKLOG :
 - CEREMONIAS: https://github.com/masalgaro/licotienda/tree/main/evidencias/sprint3/CEREMONIAS
 
 ---
